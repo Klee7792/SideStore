@@ -31,6 +31,9 @@
 "%@ %@ update. Released on %@." = "%1$@ %2$@ 更新。发布于 %3$@。";
 
 /* No comment provided by engineer. */
+"%@ (%@)" = "%1$@（%2$@）";
+
+/* No comment provided by engineer. */
 "%@ App IDs" = "%@ 个 App ID";
 
 /* No comment provided by engineer. */
@@ -85,6 +88,9 @@
 "%@ Unsupported Updates Available" = "有 %@ 个不支持的更新";
 
 /* No comment provided by engineer. */
+"%@, %@ (%@)" = "%1$@，%2$@（%3$@）";
+
+/* No comment provided by engineer. */
 "%d Pending Actions" = "%d 项待处理操作";
 
 /* No comment provided by engineer. */
@@ -97,13 +103,34 @@
 "%lld devices" = "%lld 台设备";
 
 /* No comment provided by engineer. */
+"%lld features" = "%lld 项功能";
+
+/* No comment provided by engineer. */
+"%lld Files" = "%lld 个文件";
+
+/* No comment provided by engineer. */
+"%lld Folders" = "%lld 个文件夹";
+
+/* No comment provided by engineer. */
+"%lld items" = "%lld 个项目";
+
+/* No comment provided by engineer. */
 "%lld registered" = "已注册 %lld 个";
 
 /* No comment provided by engineer. */
 "%lld registered on portal" = "门户网站上有 %lld 个已注册";
 
 /* No comment provided by engineer. */
+"'%1$@' exists on the Apple Developer Portal. Do you want to delete it from Apple's servers as well, or only delete the local cache?" = "“%1$@”已存在于 Apple 开发者网站上。要从 Apple 的服务器上一起删除它，还是只删除本地缓存？";
+
+/* No comment provided by engineer. */
 "'Device IP' and 'RemotePair Port' are optional and if specified should match exactly as in the target VPN's config or Leave empty to prefer auto-discovery/default port %@." = "'Device IP' 与 'RemotePair Port' 均为可选项；若填写，须与目标 VPN 配置完全一致；留空则优先自动发现或使用默认端口 %@。";
+
+/* No comment provided by engineer. */
+"'Device IP' is mandatory. 'RemotePair Port' is optional (prefers auto-discovery or default %@)." = "“Device IP”为必填项。“RemotePair Port”为可选项（优先自动发现，默认为 %1$@）。";
+
+/* No comment provided by engineer. */
+"(%@)" = "（%1$@）";
 
 /* SwiftUI Text */
 "**Settings -> apps -> SideStore -> LocalNetworkAccess = toggle on**" = "**设置 -> apps -> SideStore -> LocalNetworkAccess = 打开开关**";
@@ -111,6 +138,9 @@
 /* SwiftUI Text */
 /* DO NOT TRANSLATE */
 "-" = "-";
+
+/* No comment provided by engineer. */
+"0 items (Zero KB)" = "0 个项目（0 KB）";
 
 /* SwiftUI TextField */
 /* DO NOT TRANSLATE */
@@ -121,6 +151,12 @@
 
 /* No comment provided by engineer. */
 "1 App ID Remaining" = "剩余 1 个 App ID";
+
+/* No comment provided by engineer. */
+"1 File" = "1 个文件";
+
+/* No comment provided by engineer. */
+"1 Folder" = "1 个文件夹";
 
 /* No comment provided by engineer. */
 "1 Pending Action" = "1 项待处理操作";
@@ -144,6 +180,9 @@
 
 /* No comment provided by engineer. */
 "A permission for %@ is missing a usage description." = "%@ 的权限缺少用途说明。";
+
+/* No comment provided by engineer. */
+"A provisioning profile for the app could not be found: %1$@" = "找不到该应用的描述文件：%1$@";
 
 /* No comment provided by engineer. */
 "A source cannot change its identifier once added. This source can no longer be updated." = "软件源添加后无法更改其标识符。此软件源将无法再更新。";
@@ -281,6 +320,9 @@
 "ADVANCED SETTINGS" = "高级设置";
 
 /* No comment provided by engineer. */
+"Advertising server..." = "正在广播服务器…";
+
+/* No comment provided by engineer. */
 "all apps downloaded from it." = "从该软件源下载的所有应用。";
 
 /* No comment provided by engineer. */
@@ -298,6 +340,12 @@
 /* SwiftUI sectionHeader(title) */
 "ALL RAW KEYS" = "全部原始键";
 
+/* SwiftUI Text ternary */
+"All requirements met. Local device pairing & Remote server connection active." = "所有条件均已满足。本地设备配对与远程服务器连接正常。";
+
+/* SwiftUI Text ternary */
+"All requirements met. Local device pairing & VPN tunnel active." = "所有条件均已满足。本地设备配对与 VPN 隧道正常。";
+
 /* SwiftUI Text */
 "Allows Files app to edit documents directly" = "允许“文件”应用直接编辑文稿";
 
@@ -311,10 +359,28 @@
 "an app in source “%@”" = "软件源“%@”中的某个应用";
 
 /* No comment provided by engineer. */
+"An error occurred during pairing." = "配对过程中发生错误。";
+
+/* No comment provided by engineer. */
+"An error occurred during pairing: %1$@" = "配对过程中发生错误：%1$@";
+
+/* No comment provided by engineer. */
+"An error occurred while clearing the cache: %1$@" = "清除缓存时发生错误：%1$@";
+
+/* No comment provided by engineer. */
+"An error occurred while using SideJIT: %1$@" = "使用 SideJIT 时发生错误：%1$@";
+
+/* No comment provided by engineer. */
 "An iPad screenshot for %@ does not specify its size" = "%@ 的 iPad 屏幕截屏未指定尺寸";
 
 /* No comment provided by engineer. */
+"An item named “%1$@” already exists in this folder. Enter a new name to copy:" = "此文件夹中已存在名为“%1$@”的项目。输入一个新名称以拷贝：";
+
+/* No comment provided by engineer. */
 "An unknown error occured." = "发生未知错误。";
+
+/* No comment provided by engineer. */
+"An unknown error occurred." = "发生未知错误。";
 
 /* SwiftUI Text */
 /* DO NOT TRANSLATE */
@@ -328,6 +394,12 @@
 
 /* No comment provided by engineer. */
 "Any apps you've installed from this source will remain, but they'll no longer receive any app updates." = "你从该软件源安装的应用会保留，但不会再收到任何应用更新。";
+
+/* No comment provided by engineer. */
+"App Backups Directory" = "应用备份目录";
+
+/* SwiftUI ProfileInfoRow(label) */
+"App Bundle ID" = "应用 Bundle ID";
 
 /* No comment provided by engineer. */
 "App Contains Extensions" = "应用包含扩展";
@@ -350,6 +422,13 @@
 /* SwiftUI toggleRow(title) */
 "App File Size Check" = "应用文件大小校验";
 
+/* SwiftUI Text */
+/* DO NOT TRANSLATE */
+"App Group" = "App Group";
+
+/* No comment provided by engineer. */
+"App Group Container (%@)" = "App Group 容器（%1$@）";
+
 /* No comment provided by engineer. */
 "App Group Container Inaccessible" = "无法访问 App Group 容器";
 
@@ -363,6 +442,9 @@
 /* DO NOT TRANSLATE */
 "App Groups" = "App Groups";
 
+/* No comment provided by engineer. */
+"App Groups (%lld)" = "App Groups（%lld）";
+
 /* SwiftUI Text */
 "App Groups enable data sharing across multiple apps and extensions within the same developer team. Tap a group to edit its name or delete it." = "App Groups 可在同一开发者团队内的多个应用与扩展之间共享数据。轻点某个组即可修改其名称或将其删除。";
 
@@ -370,8 +452,14 @@
 /* DO NOT TRANSLATE */
 "App ID" = "App ID";
 
+/* SwiftUI InfoRow(label) */
+"App ID (Identifier)" = "App ID（标识符）";
+
 /* SwiftUI Text */
 "App ID Association" = "App ID 关联";
+
+/* SwiftUI navigationTitle ternary */
+"App ID Details" = "App ID 详情";
 
 /* SwiftUI Text */
 "App ID ID" = "App ID 标识";
@@ -427,6 +515,9 @@
 /* DO NOT TRANSLATE */
 "APPLE AUTH (IDMSA)" = "APPLE AUTH (IDMSA)";
 
+/* SwiftUI Text ternary */
+"Apple automatically provisions active certificates and devices for this App ID and platform." = "Apple 会为此 App ID 和该平台自动配置生效的证书与设备。";
+
 /* No comment provided by engineer. */
 "Apple Devices" = "Apple 设备";
 
@@ -451,6 +542,9 @@
 /* No comment provided by engineer. */
 "Approve" = "批准";
 
+/* SwiftUI InfoRow(label) */
+"Architectures" = "架构";
+
 /* SwiftUI Text */
 "Are you sure you want to clear all existing refresh attempt entries?" = "确定要清除所有现有的刷新记录吗？";
 
@@ -464,10 +558,31 @@
 "Are you sure you want to deactivate the active signing certificate locally?" = "确定要在本地停用当前生效的签名证书吗？";
 
 /* No comment provided by engineer. */
+"Are you sure you want to delete %1$@%2$@? This will also remove any associated provisioning profiles." = "确定要删除 %1$@%2$@ 吗？此操作还会移除所有关联的描述文件。";
+
+/* No comment provided by engineer. */
+"Are you sure you want to delete '%1$@' (%2$@) from Apple Developer Portal?" = "确定要从 Apple 开发者网站删除“%1$@”（%2$@）吗？";
+
+/* No comment provided by engineer. */
+"Are you sure you want to delete '%1$@' (%2$@) from the Apple Developer Portal?" = "确定要从 Apple 开发者网站删除“%1$@”（%2$@）吗？";
+
+/* No comment provided by engineer. */
+"Are you sure you want to delete '%1$@' from local storage? Any apps assigned to this profile will revert to default." = "确定要从本地存储中删除“%1$@”吗？分配至此描述文件的所有应用将恢复为默认设置。";
+
+/* No comment provided by engineer. */
+"Are you sure you want to delete '%1$@' from the Apple Developer Portal?" = "确定要从 Apple 开发者网站删除“%1$@”吗？";
+
+/* No comment provided by engineer. */
 "Are you sure you want to delete the backup for this app? This action cannot be undone." = "确定要删除此应用的备份吗？此操作无法撤销。";
 
 /* SwiftUI Text */
 "Are you sure you want to delete this certificate locally? This will remove it from the cached local store." = "确定要在本地删除此证书吗？这会将其从本地缓存中移除。";
+
+/* No comment provided by engineer. */
+"Are you sure you want to disable '%1$@' on the Apple Developer Portal? Disabled devices will not be included in newly generated provisioning profiles." = "确定要在 Apple 开发者网站上停用“%1$@”吗？停用的设备将不会包含在新生成的描述文件中。";
+
+/* No comment provided by engineer. */
+"Are you sure you want to permanently delete these %1$lld items?" = "确定要永久删除这 %1$lld 个项目吗？";
 
 /* No comment provided by engineer. */
 "Are you sure you want to remove the source “%@”?" = "确定要移除软件源“%@”吗？";
@@ -476,13 +591,25 @@
 "Are you sure you want to restore this backup?" = "确定要恢复此备份吗？";
 
 /* No comment provided by engineer. */
+"Are you sure you want to revoke '%1$@' on the Apple Developer Portal? This action cannot be undone." = "确定要在 Apple 开发者网站上吊销“%1$@”吗？此操作无法撤销。";
+
+/* No comment provided by engineer. */
 "Are you sure you want to revoke this certificate? This will permanently delete the certificate on Apple's servers." = "确定要吊销此证书吗？这将永久删除 Apple 服务器上的该证书。";
 
 /* No comment provided by engineer. */
 "Are you sure you want to sign out? You will no longer be able to install or refresh apps once you sign out." = "确定要退出登录吗？退出后将无法再安装或刷新应用。";
 
+/* No comment provided by engineer. */
+"Assigned: %@" = "已分配：%1$@";
+
 /* SwiftUI Text */
 "Associated App Groups" = "关联的 App Groups";
+
+/* No comment provided by engineer. */
+"Associated Certificates (%lld)" = "关联的证书（%lld）";
+
+/* No comment provided by engineer. */
+"Associated Devices (%lld)" = "关联的设备（%lld）";
 
 /* No comment provided by engineer. */
 "At least one app" = "至少一个应用";
@@ -492,6 +619,9 @@
 
 /* No comment provided by engineer. */
 "Authenticated" = "已认证";
+
+/* SwiftUI Text ternary */
+"Auto (Bonjour mDNS)" = "自动（Bonjour mDNS）";
 
 /* SwiftUI Text */
 "Auto Discovered from network" = "从网络自动发现";
@@ -508,6 +638,9 @@
 /* SwiftUI detailRow(title) */
 "Auto-Rotation" = "自动轮换";
 
+/* SwiftUI toggleRow(subtitle) ternary */
+"Automatically fix App Group casing mismatches" = "自动修复 App Group 大小写不匹配";
+
 /* SwiftUI toggleRow(subtitle) */
 "Automatically open apps after installation completes" = "安装完成后自动打开应用";
 
@@ -522,6 +655,9 @@
 
 /* SwiftUI Text */
 "Available Space:" = "可用空间：";
+
+/* No comment provided by engineer. */
+"Available Space: %@" = "可用空间：%1$@";
 
 /* No comment provided by engineer. */
 "Back Up %@" = "备份 %@";
@@ -581,12 +717,19 @@
 "Build" = "构建号";
 
 /* No comment provided by engineer. */
+"Bulk Rename %1$lld Items" = "批量重命名 %1$lld 个项目";
+
+/* SwiftUI InfoRow(label) */
+/* DO NOT TRANSLATE */
+"Bundle ID" = "Bundle ID";
+
+/* No comment provided by engineer. */
 "Bundle ID Mismatch" = "Bundle ID 不匹配";
 
 /* SwiftUI Text */
 "Bundle ID must match reverse-DNS format (e.g. com.example.myapp)." = "Bundle ID 必须符合反向 DNS 格式（例如 com.example.myapp）。";
 
-/* SwiftUI Text */
+/* SwiftUI InfoRow(label) */
 /* DO NOT TRANSLATE */
 "Bundle Identifier" = "Bundle Identifier";
 
@@ -629,6 +772,9 @@
 /* No comment provided by engineer. */
 "Cannot Send Mail" = "无法发送邮件";
 
+/* No comment provided by engineer. */
+"Capabilities & Features (%lld)" = "功能与特性（%lld）";
+
 /* SwiftUI sectionHeader(title) */
 "CAPABILITIES & SHARING" = "能力与共享";
 
@@ -642,11 +788,18 @@
 /* No comment provided by engineer. */
 "Categories" = "分类";
 
+/* SwiftUI InfoRow(label) */
+/* DO NOT TRANSLATE */
+"CDHash" = "CDHash";
+
 /* SwiftUI Text */
 "CELLULAR REFRESH" = "蜂窝网络刷新";
 
 /* SwiftUI toggleRow(title) */
 "Cellular Refresh" = "蜂窝数据刷新";
+
+/* No comment provided by engineer. */
+"Cert: %@" = "证书：%1$@";
 
 /* SwiftUI navigationTitle */
 "Certificate Details" = "证书详情";
@@ -663,6 +816,9 @@
 /* SwiftUI Text */
 "Certificate PEM Data" = "证书 PEM 数据";
 
+/* SwiftUI InfoRow(label) */
+"Certificate Serial" = "证书序列号";
+
 /* No comment provided by engineer. */
 "Certificate Setup Skipped" = "已跳过证书设置";
 
@@ -671,6 +827,12 @@
 
 /* SwiftUI navigationTitle */
 "Certificates" = "证书";
+
+/* No comment provided by engineer. */
+"Certificates (%1$lld/%2$lld)" = "证书（%1$lld/%2$lld）";
+
+/* No comment provided by engineer. */
+"Certificates (%lld)" = "证书（%lld）";
 
 /* SwiftUI Text */
 "Certificates registered on your Apple Developer team. Revoking invalidates the certificate on Apple's portal." = "在你的 Apple 开发者团队中注册的证书。吊销后该证书将在 Apple 网站上失效。";
@@ -807,6 +969,9 @@
 /* SwiftUI Text */
 "Code Signature Seal" = "代码签名封印";
 
+/* SwiftUI Text ternary */
+"Collapse" = "收起";
+
 /* SwiftUI Text */
 "COLOR SELECTION & WHEEL" = "颜色选择与色轮";
 
@@ -836,6 +1001,12 @@
 
 /* No comment provided by engineer. */
 "Connect to a Wi-Fi network, Bridge or a Wired network connection!" = "请连接到 Wi-Fi 网络、桥接或有线网络连接！";
+
+/* SwiftUI DependencyRow(subtitle) ternary */
+"Connected" = "已连接";
+
+/* No comment provided by engineer. */
+"Connecting to device..." = "正在连接设备…";
 
 /* SwiftUI Text */
 "Connection" = "连接";
@@ -870,11 +1041,17 @@
 /* SwiftUI Text */
 "Control if SideStore automatically rotates/retries servers upon failure." = "控制 SideStore 是否在服务器失败时自动轮换或重试服务器。";
 
+/* SwiftUI Text ternary */
+"Copied" = "已拷贝";
+
 /* SwiftUI Text */
 "Copied to Clipboard" = "已拷贝到剪贴板";
 
 /* SwiftUI Text */
 "Copied Visible Logs to Clipboard" = "已将当前可见日志拷贝到剪贴板";
+
+/* SwiftUI Label ternary */
+"Copied!" = "已拷贝！";
 
 /* SwiftUI Text */
 "Copies of signed app bundles exported to your Documents folder. These can be shared or retrieved via the Files app." = "导出到“文稿”文件夹的已签名应用包副本。可通过“文件”应用共享或取出它们。";
@@ -906,6 +1083,9 @@
 /* SwiftUI Label */
 "Copy Interface" = "拷贝接口";
 
+/* SwiftUI Label ternary */
+"Copy JSON" = "拷贝 JSON";
+
 /* SwiftUI Label */
 "Copy Key" = "拷贝键";
 
@@ -930,6 +1110,9 @@
 /* SwiftUI Label */
 "Copy Value" = "拷贝值";
 
+/* SwiftUI Label ternary */
+"Copy XML" = "拷贝 XML";
+
 /* SwiftUI Text */
 "Core Requirements" = "核心要求";
 
@@ -941,6 +1124,9 @@
 
 /* SwiftUI Text */
 "Could not load image" = "无法载入图片";
+
+/* SwiftUI Text ternary */
+"Could Not Reach Servers" = "无法连接到服务器";
 
 /* No comment provided by engineer. */
 "Could not refresh %@ sources." = "无法刷新 %@ 个软件源。";
@@ -969,17 +1155,26 @@
 /* SwiftUI Button */
 "Create on Developer Portal" = "在开发者网站创建";
 
+/* SwiftUI ProfileInfoRow(label) */
+"Created" = "创建时间";
+
 /* SwiftUI detailRow(title) */
 "Created By" = "创建者";
 
 /* SwiftUI Text */
 "Created By: " = "创建者：";
 
+/* SwiftUI InfoRow(label) */
+"Created Date" = "创建日期";
+
 /* No comment provided by engineer. */
 "CREDITS" = "致谢";
 
 /* SwiftUI Text */
 "Cryptographic Keys" = "密钥";
+
+/* No comment provided by engineer. */
+"Current Device UDID not available" = "当前设备 UDID 不可用";
 
 /* SwiftUI Label */
 "Currently Active" = "当前生效";
@@ -1071,11 +1266,17 @@
 /* SwiftUI Text */
 "Delete" = "删除";
 
+/* No comment provided by engineer. */
+"Delete %1$lld Selected Items?" = "删除选中的 %1$lld 个项目？";
+
 /* SwiftUI Button */
 "Delete & Exit" = "删除并退出";
 
 /* SwiftUI Text */
 "Delete All" = "全部删除";
+
+/* No comment provided by engineer. */
+"Delete All (%lld)" = "全部删除（%lld）";
 
 /* SwiftUI Text */
 "Delete All Profiles on Portal" = "删除开发者网站上的所有描述文件";
@@ -1141,6 +1342,9 @@
 "Delete Provisioning Profile?" = "删除描述文件？";
 
 /* No comment provided by engineer. */
+"Delete “%1$@”?" = "删除“%1$@”？";
+
+/* No comment provided by engineer. */
 "Delete “%@”?" = "删除“%@”？";
 
 /* SwiftUI Text */
@@ -1152,11 +1356,17 @@
 /* SwiftUI Text */
 "Description" = "描述";
 
+/* SwiftUI Button ternary */
+"Deselect All" = "取消全选";
+
 /* No comment provided by engineer. */
 "Developer" = "开发者";
 
 /* SwiftUI Text */
 "Developer Account" = "开发者账户";
+
+/* SwiftUI DependencyRow(title) */
+"Developer Disk Image (DDI)" = "开发者磁盘镜像（DDI）";
 
 /* SwiftUI navigationTitle */
 "Developer Options" = "开发者选项";
@@ -1176,11 +1386,17 @@
 /* SwiftUI sectionHeader */
 "DEVELOPER SERVICES" = "开发者服务";
 
+/* SwiftUI Text */
+"Device" = "设备";
+
 /* SwiftUI sectionHeader */
 "DEVICE & IDENTITY" = "设备与身份";
 
 /* SwiftUI Text */
 "DEVICE (TCP) PROBE TIMEOUT" = "设备（TCP）探测超时";
+
+/* No comment provided by engineer. */
+"Device Connected" = "设备已连接";
 
 /* SwiftUI Text */
 "Device Details" = "设备详情";
@@ -1209,6 +1425,9 @@
 /* No comment provided by engineer. */
 "Device Pairing" = "设备配对";
 
+/* SwiftUI DependencyRow(title) */
+"Device Reachability (Ping)" = "设备可达性（Ping）";
+
 /* No comment provided by engineer. */
 "Device Registration Error" = "设备注册错误";
 
@@ -1226,6 +1445,9 @@
 
 /* SwiftUI navigationTitle */
 "Devices" = "设备";
+
+/* No comment provided by engineer. */
+"Devices (%1$lld/%2$lld)" = "设备（%1$lld/%2$lld）";
 
 /* SwiftUI Text */
 "Devices registered on your developer team can run development-signed apps. Tap any device to edit its name, disable, or delete it." = "在你的开发者团队注册的设备可以运行开发签名的应用。轻点任意设备即可修改名称、停用或删除它。";
@@ -1248,11 +1470,17 @@
 /* SwiftUI Text */
 "Disable Device?" = "停用设备？";
 
+/* SwiftUI Button ternary */
+"Disable Text Wrap" = "关闭文本换行";
+
 /* SwiftUI toggleRow(title) */
 "Disable URL Response Caching" = "停用 URL 响应缓存";
 
 /* SwiftUI Text */
 "Disabled" = "已停用";
+
+/* SwiftUI DependencyRow(subtitle) ternary */
+"Disconnected" = "已断开连接";
 
 /* No comment provided by engineer. */
 /* DO NOT TRANSLATE */
@@ -1294,11 +1522,17 @@
 /* No comment provided by engineer. */
 "Do you want to export your certificate to an external app? That app will be able to sign apps using your certificate." = "要将证书导出到外部应用吗？该应用将能够使用你的证书为应用签名。";
 
+/* SwiftUI Button ternary */
+"Don't Group Folders First" = "文件夹不优先排序";
+
 /* No comment provided by engineer. */
 "Don't show this warning again" = "不再显示此警告";
 
-/* SwiftUI Button */
+/* SwiftUI Button ternary */
 "Done" = "完成";
+
+/* SwiftUI Label ternary */
+"Done Selecting" = "完成选择";
 
 /* No comment provided by engineer. */
 "Download %@" = "下载 %@";
@@ -1345,7 +1579,7 @@
 /* No comment provided by engineer. */
 "Each app and app extension installed with SideStore must register an App ID with Apple. Apple limits non-developer Apple IDs to 10 App IDs at a time.\n\n**App IDs can't be deleted**, but they do expire after one week. SideStore will automatically renew App IDs for all active apps once they've expired." = "通过 SideStore 安装的每个应用和应用扩展都必须向 Apple 注册一个 App ID。Apple 限制非开发者 Apple ID 同时最多只能有 10 个 App ID。\n\n**App ID 无法删除**，但会在一周后过期。过期后 SideStore 会自动为所有已启用的应用续期 App ID。";
 
-/* SwiftUI Label */
+/* SwiftUI Button ternary */
 "Edit" = "编辑";
 
 /* SwiftUI navigationTitle */
@@ -1359,6 +1593,9 @@
 
 /* SwiftUI Label */
 "Edit on Developer Portal" = "在开发者网站编辑";
+
+/* SwiftUI Text ternary */
+"EDIT RAW XML" = "编辑原始 XML";
 
 /* No comment provided by engineer. */
 "Editing manually may corrupt the pairing file. Are you sure you know what you are doing and want to continue?" = "手动编辑可能会损坏配对文件。确定你了解自己在做什么并要继续吗？";
@@ -1375,6 +1612,9 @@
 /* SwiftUI Text */
 "Empty Directory" = "空目录";
 
+/* SwiftUI Text ternary */
+"Empty directory" = "空目录";
+
 /* SwiftUI Label */
 "Enable Auto Rotation" = "启用自动轮换";
 
@@ -1382,7 +1622,7 @@
 "Enable Background Keepalive" = "启用后台保活";
 
 /* No comment provided by engineer. */
-"Enable Background Refresh to automatically refresh apps in the background when connected to Wi-Fi. \n\nEnable Disable Idle Timeout to allow SideStore to keep your device awake during a refresh or install of any apps." = "开启“后台刷新”后，连接 Wi-Fi 时会自动在后台刷新应用。\n\n开启“停用空闲超时”后，SideStore 可在刷新或安装应用期间保持设备不进入休眠。";
+"Enable Background Refresh to automatically refresh apps in the background when connected to Wi-Fi. \n\nEnable Disable Idle Timeout to allow SideStore to keep your device awake during a refresh or install of any apps." = "开启“后台刷新”后，连接 Wi-Fi 时会自动在后台刷新应用。\n\n开启“禁用空闲超时”后，SideStore 可在刷新或安装应用期间保持设备不进入休眠。";
 
 /* SwiftUI Text */
 "Enable iTunes File Sharing" = "启用 iTunes 文件共享";
@@ -1399,8 +1639,14 @@
 /* SwiftUI Text */
 "Enable SideJITServer" = "启用 SideJITServer";
 
+/* SwiftUI Button ternary */
+"Enable Text Wrap" = "开启文本换行";
+
 /* SwiftUI Toggle */
 "Enabled" = "已启用";
+
+/* SwiftUI InfoRow(label) */
+"Encrypted (DRM)" = "已加密（DRM）";
 
 /* SwiftUI Text */
 "Ensure **Local Network Access** is provided otherwise this function may not work as intended since it is based on L N A..." = "请确保已授予**本地网络访问**权限，否则此功能可能无法正常工作，因为它依赖本地网络访问……";
@@ -1408,8 +1654,17 @@
 /* SwiftUI Text */
 "Ensure both devices are on the same Wi-Fi network." = "请确保两台设备连接到同一个 Wi-Fi 网络。";
 
+/* No comment provided by engineer. */
+"Ensure both devices are on the same Wi-Fi." = "确保两台设备连接同一个 Wi-Fi。";
+
+/* SwiftUI Text */
+"Enter a base name (items will be renamed Name_1, Name_2...):" = "输入一个基础名称（项目将被重命名为 Name_1、Name_2……）：";
+
 /* SwiftUI Text */
 "Enter a new name for this item:" = "为此项目输入新名称：";
+
+/* SwiftUI Text */
+"Enter a new name:" = "输入新名称：";
 
 /* No comment provided by engineer. */
 "Enter a source's URL below, or add one of the recommended sources." = "在下方输入软件源的网址，或添加一个推荐的软件源。";
@@ -1419,6 +1674,12 @@
 
 /* SwiftUI Text */
 "Enter the 6-digit code displayed on your Apple TV / device screen." = "输入 Apple TV 或设备屏幕上显示的 6 位代码。";
+
+/* No comment provided by engineer. */
+"Enter the 6-digit code shown on your Apple TV / device screen." = "输入你的 Apple TV / 设备屏幕上显示的 6 位数字码。";
+
+/* No comment provided by engineer. */
+"Enter the pairing code shown below on your other device settings screen." = "在另一台设备的设置界面上输入下方显示的配对码。";
 
 /* SwiftUI Text */
 "Enter the password used to encrypt this backup file." = "输入用于加密此备份文件的密码。";
@@ -1444,6 +1705,9 @@
 /* No comment provided by engineer. */
 "Entitlements are additional permissions that grant access to certain system services, including potentially sensitive information." = "权限是可以访问某些系统服务（可能包括敏感信息）的额外授权。";
 
+/* SwiftUI InfoRow(label) */
+"Entry Point" = "入口点";
+
 /* SwiftUI sectionHeader */
 "ENVIRONMENT & LOCALIZATION" = "环境与语言";
 
@@ -1468,14 +1732,23 @@
 /* SwiftUI navigationTitle */
 "Experimental Features" = "实验性功能";
 
+/* SwiftUI InfoRow(label) */
+"Expiration Date" = "失效日期";
+
 /* No comment provided by engineer. */
 "EXPIRED" = "已过期";
 
 /* SwiftUI Text */
 "Expired" = "已过期";
 
+/* SwiftUI ProfileInfoRow(label) */
+"Expires" = "失效日期";
+
 /* No comment provided by engineer. */
 "Expires in" = "有效期至";
+
+/* No comment provided by engineer. */
+"Expires: %@" = "有效期至：%1$@";
 
 /* SwiftUI Button */
 "Export" = "导出";
@@ -1551,6 +1824,9 @@
 
 /* SwiftUI Text */
 "Exposes Documents directory via Finder/iTunes" = "通过 Finder / iTunes 显示“文稿”目录";
+
+/* SwiftUI Text ternary */
+"Extension" = "扩展";
 
 /* SwiftUI Text */
 "Extension bundle identifier is managed relative to the main application." = "扩展的 Bundle ID 相对于主应用进行管理。";
@@ -1684,11 +1960,17 @@
 /* SwiftUI standaloneStepToggles entry */
 "Fetch Source" = "获取软件源";
 
+/* No comment provided by engineer. */
+"Fetched Device UDID: %1$@..." = "已获取设备 UDID：%1$@……";
+
 /* SwiftUI Text */
 "Fetching Anisette Servers..." = "正在获取 Anisette 服务器…";
 
 /* SwiftUI Text */
 "Fetching certificates..." = "正在获取证书…";
+
+/* SwiftUI InfoRow(label) */
+"File" = "文件";
 
 /* SwiftUI Text */
 "File Already Exists" = "文件已存在";
@@ -1726,14 +2008,29 @@
 /* No comment provided by engineer. */
 "For your protection, please remove the source and uninstall" = "为保护你的安全，请移除该软件源并卸载";
 
+/* SwiftUI InfoRow(label) */
+"Format Version" = "格式版本";
+
+/* No comment provided by engineer. */
+"Found certificate '%1$@' in this profile, but no matching private key (.p12) was found in SideStore.\n\nContinuing means this profile will not be usable for signing apps until a matching signing certificate with private key is imported." = "此描述文件中包含证书“%1$@”，但 SideStore 中未找到匹配的私钥（.p12）。\n\n继续导入意味着，在导入带有私钥的匹配签名证书之前，此描述文件无法用于签名应用。";
+
+/* No comment provided by engineer. */
+"Found matching signing certificate '%1$@' with private key in SideStore.\n\nWould you like to link and save this profile?" = "在 SideStore 中找到带有私钥的匹配签名证书“%1$@”。\n\n要关联并保存此描述文件吗？";
+
 /* No comment provided by engineer. */
 "Free" = "免费";
+
+/* SwiftUI Text ternary */
+"Free Account" = "免费账户";
 
 /* No comment provided by engineer. */
 "Free Developer Account" = "免费开发者账户";
 
 /* No comment provided by engineer. */
 "Free developer accounts are limited to 1 active signing certificate. Since the private key for the active certificate was not found on this device, SideStore will create a new certificate. This will automatically revoke the active certificate, which may disable installations on other devices or made by Xcode." = "免费开发者账户只能有 1 张生效的签名证书。由于在本设备上找不到当前证书对应的私钥，SideStore 将创建一张新证书。这会自动吊销当前生效的证书，可能导致其他设备或 Xcode 安装的应用失效。";
+
+/* SwiftUI ProfileInfoRow(label) */
+"Free Developer Profile" = "免费开发者描述文件";
 
 /* No comment provided by engineer. */
 "Free up disk space by removing non-essential data, such as temporary files and backups for uninstalled apps." = "通过移除临时文件、已卸载应用的备份等非必要数据来释放磁盘空间。";
@@ -1782,11 +2079,23 @@
 /* SwiftUI confirmationDialog */
 "Group Certificates" = "分组证书";
 
+/* SwiftUI Button ternary */
+"Group Folders First" = "文件夹优先排序";
+
+/* No comment provided by engineer. */
+"Group ID: %@" = "群组 ID：%1$@";
+
 /* SwiftUI TextField */
 "Group Identifier" = "组标识符";
 
 /* SwiftUI Text */
 "Group identifier must start with 'group.' prefix (e.g. group.com.example.shared)." = "组标识符必须以“group.”开头（例如 group.com.example.shared）。";
+
+/* SwiftUI Button ternary */
+"Group: First Letter" = "分组：按首字母";
+
+/* SwiftUI Button ternary */
+"Group: None" = "分组：无";
 
 /* SwiftUI infoTokenRow(subtitle) */
 "Hardware identifier computed from adi.pb and device identity" = "根据 adi.pb 和设备身份计算出的硬件标识符";
@@ -1809,6 +2118,15 @@
 /* SwiftUI Text */
 "Hidden" = "已隐藏";
 
+/* SwiftUI Label ternary */
+"Hide" = "隐藏";
+
+/* SwiftUI Label ternary */
+"Hide Details" = "隐藏详情";
+
+/* SwiftUI Label ternary */
+"Hide Hidden" = "隐藏已隐藏项";
+
 /* SwiftUI identifierRow(label) */
 "HostID" = "主机 ID";
 
@@ -1825,7 +2143,10 @@
 /* SwiftUI Text */
 "ID: " = "ID：";
 
-/* SwiftUI Text */
+/* No comment provided by engineer. */
+"ID: %@" = "ID：%1$@";
+
+/* SwiftUI ProfileInfoRow(label) */
 "Identifier" = "标识符";
 
 /* SwiftUI Text */
@@ -1864,6 +2185,9 @@
 /* No comment provided by engineer. */
 "Import Backup" = "导入备份";
 
+/* No comment provided by engineer. */
+"Import canceled: %1$@" = "已取消导入：%1$@";
+
 /* SwiftUI alert */
 "Import Certificate Password" = "导入证书密码";
 
@@ -1897,7 +2221,7 @@
 /* SwiftUI alert */
 "Import Summary" = "导入摘要";
 
-/* No comment provided by engineer. */
+/* SwiftUI Text */
 "Inactive" = "已停用";
 
 /* No comment provided by engineer. */
@@ -1909,6 +2233,15 @@
 /* SwiftUI Text */
 /* DO NOT TRANSLATE */
 "Info.plist" = "Info.plist";
+
+/* SwiftUI Text ternary */
+"Info.plist (Bundle)" = "Info.plist（Bundle）";
+
+/* SwiftUI Text ternary */
+"Info.plist (Resigned)" = "Info.plist（重签）";
+
+/* No comment provided by engineer. */
+"Initiating pairing handshake on %1$@:%2$@..." = "正在与 %1$@:%2$@ 发起配对握手……";
 
 /* No comment provided by engineer. */
 "Install" = "安装";
@@ -1931,6 +2264,9 @@
 /* No comment provided by engineer. */
 "Installed" = "已安装";
 
+/* SwiftUI InfoRow(label) */
+"Installed Date" = "安装日期";
+
 /* SwiftUI Text */
 "Interactive" = "交互";
 
@@ -1949,11 +2285,17 @@
 /* No comment provided by engineer. */
 "Invalid Pairing File" = "配对文件无效";
 
+/* No comment provided by engineer. */
+"Invalid parameters: \n%1$@" = "参数无效：\n%1$@";
+
 /* SwiftUI alert */
 "Invalid Property List" = "无效的属性列表";
 
 /* SwiftUI Text */
 "Invalid Provisioning Profile" = "无效的描述文件";
+
+/* No comment provided by engineer. */
+"Invalid server response: %1$@" = "服务器响应无效：%1$@";
 
 /* No comment provided by engineer. */
 "Invalid URL" = "URL 无效";
@@ -1974,6 +2316,9 @@
 /* SwiftUI Text */
 /* DO NOT TRANSLATE */
 "iPhone" = "iPhone";
+
+/* SwiftUI DependencyRow(title) */
+"IPSec/IKEv2 Tunnel" = "IPSec/IKEv2 隧道";
 
 /* SwiftUI Label */
 "IPv4 First" = "IPv4 优先";
@@ -2089,13 +2434,16 @@
 /* No comment provided by engineer. */
 "Load Only" = "仅载入";
 
+/* SwiftUI DependencyRow(subtitle) ternary */
+"Loaded (Connection down)" = "已加载（连接已断开）";
+
 /* No comment provided by engineer. */
 "Loading apps…" = "正在载入应用…";
 
 /* SwiftUI Text */
 "Loading directory contents..." = "正在载入目录内容…";
 
-/* No comment provided by engineer. */
+/* SwiftUI Text ternary */
 "Loading..." = "载入中…";
 
 /* SwiftUI Text */
@@ -2106,6 +2454,9 @@
 
 /* SwiftUI headerFieldRow(title) */
 "Local User ID" = "本地用户 ID";
+
+/* SwiftUI Text */
+"Local VPN" = "本地 VPN";
 
 /* No comment provided by engineer. */
 /* DO NOT TRANSLATE */
@@ -2120,6 +2471,9 @@
 /* SwiftUI headerFieldRow(title) */
 "Locale" = "语言区域";
 
+/* SwiftUI Text ternary */
+"Lockdown Pairing File" = "Lockdown 配对文件";
+
 /* SwiftUI Text */
 "LOGGING & DIAGNOSTICS" = "日志与诊断";
 
@@ -2133,8 +2487,14 @@
 /* SwiftUI infoTokenRow(title) */
 "Machine ID" = "机器 ID";
 
+/* SwiftUI InfoRow(label) */
+"Machine Identifier" = "机器标识符";
+
 /* SwiftUI TextField */
 "Machine Name" = "机器名称";
+
+/* SwiftUI Text ternary */
+"Main App" = "主应用";
 
 /* No comment provided by engineer. */
 "Make sure LocalDevVPN is connected and running!" = "请确保 LocalDevVPN 已连接并正在运行！";
@@ -2148,11 +2508,32 @@
 /* SwiftUI detailRow(title) */
 "Managed" = "托管";
 
+/* SwiftUI InfoRow(label) */
+"Managed By" = "管理者";
+
 /* SwiftUI Text */
 "MANAGEMENT" = "管理";
 
+/* SwiftUI Text ternary */
+"Manual" = "手动";
+
+/* No comment provided by engineer. */
+"Manual (Portal)" = "手动（门户网站）";
+
 /* SwiftUI Toggle */
 "Manual Configuration" = "手动配置";
+
+/* SwiftUI Text ternary */
+"Manual Override" = "手动覆盖";
+
+/* SwiftUI Text ternary */
+"Manually select which signing certificates and test devices are authorized." = "手动选择授权哪些签名证书和测试设备。";
+
+/* SwiftUI InfoRow(label) */
+"Min iOS" = "最低 iOS 版本";
+
+/* SwiftUI InfoRow(label) */
+"Min OS Version" = "最低系统版本";
 
 /* SwiftUI Text */
 "Minimum iOS Version" = "最低 iOS 版本";
@@ -2163,6 +2544,9 @@
 
 /* SwiftUI Text */
 "MINIMUXER BACKEND" = "MINIMUXER 后端";
+
+/* No comment provided by engineer. */
+"Minimuxer has not been started yet: %1$@\n\nPlease complete pairing or start minimuxer before performing operations." = "minimuxer 尚未启动：%1$@\n\n执行操作前请先完成配对或启动 minimuxer。";
 
 /* SwiftUI toggleRow(title) */
 "Minimuxer Verbose Logging" = "Minimuxer 详细日志";
@@ -2185,6 +2569,9 @@
 /* No comment provided by engineer. */
 "More" = "更多";
 
+/* SwiftUI DependencyRow(subtitle) ternary */
+"Mounted" = "已挂载";
+
 /* SwiftUI TextField */
 /* DO NOT TRANSLATE */
 "ms" = "ms";
@@ -2195,7 +2582,10 @@
 /* No comment provided by engineer. */
 "My Apps" = "我的应用";
 
-/* SwiftUI Text */
+/* No comment provided by engineer. */
+"N/A" = "不适用";
+
+/* SwiftUI ProfileInfoRow(label) */
 "Name" = "名称";
 
 /* SwiftUI Label */
@@ -2215,6 +2605,12 @@
 
 /* SwiftUI Text */
 "Name: " = "名称：";
+
+/* No comment provided by engineer. */
+"Network Connection Error:\n%1$@\n\nPlease connect to Wi-Fi before attempting further operations." = "网络连接错误：\n%1$@\n\n请先连接 Wi-Fi 再尝试操作。";
+
+/* SwiftUI DependencyRow(title) */
+"Network Connectivity" = "网络连接";
 
 /* No comment provided by engineer. */
 "Network Discovery" = "网络发现";
@@ -2238,6 +2634,9 @@
 "NO" = "否";
 
 /* No comment provided by engineer. */
+"No" = "否";
+
+/* No comment provided by engineer. */
 "No $(BASE64_CERT) placeholder found" = "未找到 $(BASE64_CERT) 占位符";
 
 /* SwiftUI Text */
@@ -2246,14 +2645,26 @@
 /* SwiftUI Text */
 "No active interfaces scanned." = "未扫描到活动的接口。";
 
+/* SwiftUI Text ternary */
+"No active local certificate found.Create a new certificate or import a .p12 file to sign your apps." = "未找到生效的本地证书。请创建新证书或导入 .p12 文件来签名你的应用。";
+
+/* SwiftUI Text ternary */
+"No active local certificate found.Import a .p12 file to sign your apps." = "未找到生效的本地证书。请导入 .p12 文件来签名你的应用。";
+
 /* SwiftUI Text */
 "No active local interfaces detected." = "未检测到活动的本地接口。";
 
 /* SwiftUI Text */
-"No App Groups available on this team. Create an App Group first." = "此团队下没有可用的 App Groups。请先创建一个 App Group。";
+"No App Groups available on this team. Create an App Group first." = "此团队下没有可用的 App Group。请先创建一个 App Group。";
+
+/* SwiftUI Text */
+"No App Groups found on Developer Portal." = "开发者网站上未找到 App Group。";
 
 /* SwiftUI Text */
 "No App IDs found. Create an App ID first." = "未找到 App ID。请先创建一个 App ID。";
+
+/* SwiftUI Text */
+"No App IDs registered on Developer Portal." = "开发者网站上尚未注册 App ID。";
 
 /* No comment provided by engineer. */
 "No Apps" = "没有应用";
@@ -2261,8 +2672,17 @@
 /* SwiftUI Text */
 "No Bonjour services are currently advertised in this domain." = "当前域中没有正在广播的 Bonjour 服务。";
 
+/* SwiftUI Text ternary */
+"No Bundle Info.plist Found" = "未找到 Bundle Info.plist";
+
+/* SwiftUI Text ternary */
+"No Bundle Profile Found" = "未找到 Bundle 描述文件";
+
 /* SwiftUI Text */
 "No cached internal apps." = "没有缓存的内部应用。";
+
+/* SwiftUI Text */
+"No certificates found on Developer Portal." = "开发者网站上未找到证书。";
 
 /* SwiftUI Text */
 "No certificates found on this team." = "此团队下没有找到证书。";
@@ -2270,8 +2690,14 @@
 /* No comment provided by engineer. */
 "No Compatible Profiles" = "没有兼容的描述文件";
 
+/* SwiftUI DependencyRow(subtitle) ternary */
+"No Connection" = "无连接";
+
 /* SwiftUI Text */
 "No devices are currently advertising this service." = "当前没有设备广播此服务。";
+
+/* SwiftUI Text */
+"No devices registered on Developer Portal." = "开发者网站上尚未注册设备。";
 
 /* SwiftUI Text */
 "No Domains Found" = "未找到域";
@@ -2288,6 +2714,9 @@
 /* SwiftUI Text */
 "No Instances Found" = "未找到实例";
 
+/* SwiftUI Text ternary */
+"No Internet Connection" = "无网络连接";
+
 /* SwiftUI Text */
 "No Key" = "没有密钥";
 
@@ -2295,7 +2724,25 @@
 "No local certificates found." = "未找到本地证书。";
 
 /* SwiftUI Text */
+"No matching App Groups found." = "未找到匹配的 App Group。";
+
+/* SwiftUI Text */
+"No matching App IDs found." = "未找到匹配的 App ID。";
+
+/* SwiftUI Text */
+"No matching certificates found." = "未找到匹配的证书。";
+
+/* SwiftUI Text */
+"No matching devices found." = "未找到匹配的设备。";
+
+/* SwiftUI Text */
 "No matching keys found" = "未找到匹配的键";
+
+/* SwiftUI Text */
+"No matching Provisioning Profiles found." = "未找到匹配的描述文件。";
+
+/* SwiftUI Text */
+"No matching provisioning profiles found." = "未找到匹配的描述文件。";
 
 /* SwiftUI Text */
 "No Matching Signing Certificate" = "没有匹配的签名证书";
@@ -2306,11 +2753,32 @@
 /* SwiftUI Text */
 "No pairing targets found via Bonjour." = "未通过 Bonjour 找到配对目标。";
 
+/* SwiftUI Text */
+"No Provisioning Profiles found on Developer Portal." = "开发者网站上未找到描述文件。";
+
+/* SwiftUI Text */
+"No provisioning profiles installed. Tap '+' to import or pull to refresh." = "尚未安装描述文件。轻点“+”导入，或下拉刷新。";
+
 /* No comment provided by engineer. */
 "No Refresh Attempts" = "没有刷新记录";
 
+/* No comment provided by engineer. */
+"No registered %@ devices found on this team." = "此团队下未找到已注册的 %1$@ 设备。";
+
 /* SwiftUI Text */
 "No registered devices found on this team." = "此团队下没有找到已注册的设备。";
+
+/* SwiftUI Text ternary */
+"No Resigned Info.plist Cached" = "未缓存重签 Info.plist";
+
+/* SwiftUI Text ternary */
+"No Resigned Profile Cached" = "未缓存重签描述文件";
+
+/* SwiftUI Text ternary */
+"No results" = "无结果";
+
+/* SwiftUI Text ternary */
+"No sealed files found" = "未找到密封文件";
 
 /* SwiftUI Text */
 "No Services Found" = "未找到服务";
@@ -2320,6 +2788,9 @@
 
 /* SwiftUI Text */
 "No special features enabled for this App ID." = "此 App ID 没有启用任何特殊功能。";
+
+/* No comment provided by engineer. */
+"No supported update could be found for “%1$@”." = "找不到“%1$@”支持的更新。";
 
 /* No comment provided by engineer. */
 "No unexpired provisioning profiles matching '%@' with an imported signing certificate (.p12) were found locally.\n\nPlease go to Settings -> Profiles Management to import and configure a profile with its matching certificate." = "本地找不到与“%@”匹配且未过期、并已导入签名证书（.p12）的描述文件。\n\n请前往“设置”>“描述文件管理”导入并配置描述文件及其对应证书。";
@@ -2360,8 +2831,14 @@
 /* SwiftUI Label */
 "None" = "无";
 
+/* SwiftUI Text ternary */
+"Not Available" = "不可用";
+
 /* No comment provided by engineer. */
 "Not Configured" = "未配置";
+
+/* SwiftUI DependencyRow(subtitle) ternary */
+"Not Mounted (JIT unavailable)" = "未挂载（JIT 不可用）";
 
 /* SwiftUI Text */
 "Note: " = "备注：";
@@ -2412,6 +2889,9 @@
 "Open Documents In Place" = "就地打开文稿";
 
 /* No comment provided by engineer. */
+"Open Remote Pairing on your Apple TV / Vision Pro / host device to discover this server." = "在你的 Apple TV / Vision Pro / 主机设备上打开“远程配对”以发现此服务器。";
+
+/* No comment provided by engineer. */
 "Open SideStore" = "打开 SideStore";
 
 /* No comment provided by engineer. */
@@ -2447,6 +2927,9 @@
 /* No comment provided by engineer. */
 "Other Options…" = "其他选项…";
 
+/* SwiftUI ConfigRow(label) */
+"Override Peer IP" = "覆盖对端 IP";
+
 /* SwiftUI Text */
 "Override Status" = "覆盖状态";
 
@@ -2459,6 +2942,9 @@
 /* SwiftUI detailRow(title) */
 "Owner Name" = "所有者名称";
 
+/* SwiftUI Text ternary */
+"Paid Developer" = "付费开发者";
+
 /* SwiftUI Button */
 "Pair" = "配对";
 
@@ -2466,7 +2952,13 @@
 "Pairing Code" = "配对代码";
 
 /* No comment provided by engineer. */
+"Pairing Failed" = "配对失败";
+
+/* No comment provided by engineer. */
 "Pairing File" = "配对文件";
+
+/* SwiftUI DependencyRow(title) */
+"Pairing file" = "配对文件";
 
 /* No comment provided by engineer. */
 "Pairing file detected and loaded." = "已检测到并载入配对文件。";
@@ -2492,14 +2984,29 @@
 /* No comment provided by engineer. */
 "Pairing Required" = "需要配对";
 
+/* No comment provided by engineer. */
+"Pairing Required: %1$@\n\nWithout a valid pairing file, SideStore operations cannot connect to your device. Please pair your device or import a valid pairing file." = "需要配对：%1$@\n\n没有有效的配对文件，SideStore 操作将无法连接你的设备。请配对你的设备或导入有效的配对文件。";
+
 /* SwiftUI Text */
 "Parse Error" = "解析错误";
 
 /* SwiftUI SecureField */
 "Password" = "密码";
 
+/* No comment provided by engineer. */
+"Paste" = "粘贴";
+
+/* No comment provided by engineer. */
+"Paste %1$lld Items" = "粘贴 %1$lld 个项目";
+
 /* SwiftUI Text */
 "Paste your PEM-formatted private key below, or import it from a text file." = "在下方粘贴 PEM 格式的私钥，或从文本文件导入。";
+
+/* No comment provided by engineer. */
+"Paste “%1$@”" = "粘贴“%1$@”";
+
+/* SwiftUI InfoRow(label) */
+"Path" = "路径";
 
 /* No comment provided by engineer. */
 "Permission" = "权限";
@@ -2528,7 +3035,7 @@
 /* SwiftUI Text */
 "PIPELINE STEPS" = "流水线步骤";
 
-/* SwiftUI detailRow(title) */
+/* SwiftUI InfoRow(label) */
 "Platform" = "平台";
 
 /* SwiftUI detailRow(title) */
@@ -2539,6 +3046,9 @@
 
 /* No comment provided by engineer. */
 "Please enter a valid HTTP or HTTPS URL." = "请输入有效的 HTTP 或 HTTPS 网址。";
+
+/* No comment provided by engineer. */
+"Please enter Apple ID password for %@ to complete sign-in." = "请输入 %1$@ 的 Apple ID 密码以完成登录。";
 
 /* No comment provided by engineer. */
 "Please enter the 6-digit verification code sent via phone call to %@." = "请输入通过电话发送到 %@ 的 6 位验证码。";
@@ -2573,13 +3083,19 @@
 /* SwiftUI Text */
 "Portal" = "开发者网站";
 
+/* SwiftUI InfoRow(label) */
+"Portal ID" = "门户网站 ID";
+
 /* SwiftUI Text */
 "PRECISE COLOR METRICS" = "精确色彩指标";
+
+/* SwiftUI alert ternary */
+"Prefer App Bundle" = "优先使用 App Bundle";
 
 /* SwiftUI toggleRow(subtitle) */
 "Prefer IPA (speed) vs App (storage) efficiency" = "优先 IPA（速度）还是 App（存储）效率";
 
-/* SwiftUI toggleRow(title) */
+/* SwiftUI alert ternary */
 "Prefer Resigned IPA" = "优先使用已重新签名的 IPA";
 
 /* SwiftUI toggleRow(title) */
@@ -2609,14 +3125,23 @@
 /* No comment provided by engineer. */
 "Privacy Permission" = "隐私权限";
 
+/* No comment provided by engineer. */
+"Private Documents" = "私有文档";
+
 /* SwiftUI Text */
 "Private Key Data" = "私钥数据";
 
 /* SwiftUI Button */
 "Proceed" = "继续";
 
+/* SwiftUI InfoRow(label) */
+"Profile Created" = "描述文件创建时间";
+
 /* SwiftUI navigationTitle */
 "Profile Details" = "描述文件详情";
+
+/* SwiftUI InfoRow(label) */
+"Profile Expires" = "描述文件失效时间";
 
 /* SwiftUI Text */
 "Profile Information" = "描述文件信息";
@@ -2660,6 +3185,12 @@
 /* SwiftUI Text */
 "Provisioning Profile" = "描述文件";
 
+/* SwiftUI Text ternary */
+"Provisioning Profile (Bundle)" = "描述文件（Bundle）";
+
+/* SwiftUI Text ternary */
+"Provisioning Profile (Resigned)" = "描述文件（重签）";
+
 /* SwiftUI Text */
 "PROVISIONING PROFILES" = "描述文件";
 
@@ -2675,11 +3206,17 @@
 /* No comment provided by engineer. */
 "Provisioning signing certificate…" = "正在配置签名证书…";
 
-/* SwiftUI Text */
+/* SwiftUI Text ternary */
+"public" = "公钥";
+
+/* SwiftUI Text ternary */
 "public + private" = "公钥 + 私钥";
 
 /* SwiftUI detailRow(title) */
 "Public Key" = "公钥";
+
+/* No comment provided by engineer. */
+"public only" = "仅公钥";
 
 /* SwiftUI alert */
 "Purge All Profiles?" = "清除所有描述文件？";
@@ -2702,11 +3239,17 @@
 /* SwiftUI Text */
 "Raw JSON" = "原始 JSON";
 
+/* SwiftUI Text ternary */
+"RAW XML CONTENT" = "原始 XML 内容";
+
 /* SwiftUI networkConfigRow(label) */
 "Reachable" = "可达";
 
 /* SwiftUI Text */
 "Ready" = "就绪";
+
+/* No comment provided by engineer. */
+"Ready to pair" = "准备配对";
 
 /* SwiftUI Label */
 "Ready to Sign" = "可以签名";
@@ -2738,6 +3281,9 @@
 /* No comment provided by engineer. */
 "Refreshed Apps" = "已刷新的应用";
 
+/* SwiftUI InfoRow(label) */
+"Refreshed Date" = "刷新日期";
+
 /* No comment provided by engineer. */
 "Refreshing" = "正在刷新";
 
@@ -2753,8 +3299,14 @@
 /* SwiftUI navigationTitle */
 "Register Device" = "注册设备";
 
+/* No comment provided by engineer. */
+"Registered App IDs (%lld)" = "已注册的 App IDs（%lld）";
+
 /* SwiftUI Text */
 "Registered Devices" = "已注册的设备";
+
+/* No comment provided by engineer. */
+"Registered Devices (%lld)" = "已注册的设备（%lld）";
 
 /* No comment provided by engineer. */
 "Registering device…" = "正在注册设备…";
@@ -2776,6 +3328,15 @@
 
 /* SwiftUI Text */
 "Remote Endpoint" = "远程端点";
+
+/* SwiftUI ConfigRow(label) */
+"Remote Endpoint IP" = "远程端点 IP";
+
+/* SwiftUI Text ternary */
+"Remote Pairing File" = "远程配对文件";
+
+/* SwiftUI Text */
+"Remote Server" = "远程服务器";
 
 /* SwiftUI sectionHeader */
 "REMOTE SERVER SYNC" = "远程服务器同步";
@@ -2826,6 +3387,12 @@
 "Rename" = "重命名";
 
 /* SwiftUI Text */
+"Rename Item" = "重命名项目";
+
+/* No comment provided by engineer. */
+"Rename “%1$@”" = "重命名“%1$@”";
+
+/* SwiftUI Text */
 "Replay Onboarding" = "重播引导流程";
 
 /* SwiftUI detailRow(title) */
@@ -2836,6 +3403,9 @@
 
 /* No comment provided by engineer. */
 "Required before installing or refreshing apps" = "安装或刷新应用前必须完成";
+
+/* SwiftUI toggleRow(subtitle) ternary */
+"Required for free developer accounts" = "免费开发者账户必需";
 
 /* SwiftUI Text */
 "Required for JIT on iOS 17+" = "iOS 17 及以上启用 JIT 所需";
@@ -2918,6 +3488,9 @@
 /* SwiftUI Text */
 "Resolving service…" = "正在解析服务…";
 
+/* SwiftUI Text ternary */
+"Resolving…" = "正在解析……";
+
 /* SwiftUI Text */
 "Resources" = "资源";
 
@@ -2950,6 +3523,9 @@
 
 /* SwiftUI Text */
 "Retrying..." = "正在重试…";
+
+/* SwiftUI Label ternary */
+"Reveal Details" = "显示详情";
 
 /* SwiftUI Text */
 "Review and adjust app metadata before installing" = "安装前查看并调整应用元数据";
@@ -3044,17 +3620,26 @@
 /* No comment provided by engineer. */
 "See All" = "查看全部";
 
-/* SwiftUI Button */
+/* SwiftUI Button ternary */
 "Select" = "选择";
 
 /* SwiftUI Text */
 "Select additional entitlements below or tap '+' to add one." = "在下方选择其他权限，或轻点“+”添加一项。";
+
+/* SwiftUI Button ternary */
+"Select All" = "全选";
+
+/* SwiftUI navigationBarTitle ternary */
+"Select Device To Pair" = "选择要配对的设备";
 
 /* SwiftUI Text */
 "Select devices allowed to run apps with this profile, or enter a custom Device ID / UDID." = "选择允许运行使用此描述文件的应用的设备，或输入自定义的设备 ID / UDID。";
 
 /* No comment provided by engineer. */
 "Select File" = "选择文件";
+
+/* SwiftUI navigationTitle ternary */
+"Select Files" = "选择文件";
 
 /* No comment provided by engineer. */
 "Select iOS Development certificate(s) to revoke:" = "选择要吊销的 iOS 开发证书：";
@@ -3071,8 +3656,14 @@
 /* SwiftUI Text */
 "Select registered test devices that can install apps signed with this profile." = "选择可安装使用此描述文件签名的应用的已注册测试设备。";
 
+/* SwiftUI navigationBarTitle ternary */
+"Select Server Interface" = "选择服务器接口";
+
 /* SwiftUI Text */
 "Select the App Groups to associate with this App ID, then tap Save." = "选择要与此 App ID 关联的 App Groups，然后轻点“存储”。";
+
+/* SwiftUI Text ternary */
+"Select the certificate type and machine name. This registers the certificate on Apple's servers and saves the private key locally." = "请选择证书类型和机器名称。这会在 Apple 的服务器上注册该证书，并在本地保存私钥。";
 
 /* No comment provided by engineer. */
 "Select the pairing file or select \"Help\" for help." = "请选择配对文件，或选择“帮助”获取说明。";
@@ -3103,6 +3694,9 @@
 
 /* SwiftUI Text */
 "Serial: " = "序列号：";
+
+/* No comment provided by engineer. */
+"Serial: %@" = "序列号：%1$@";
 
 /* SwiftUI Text */
 "Server Address" = "服务器地址";
@@ -3167,6 +3761,9 @@
 /* SwiftUI Button */
 "Show Failed" = "显示失败项";
 
+/* SwiftUI Label ternary */
+"Show Hidden" = "显示已隐藏项";
+
 /* SwiftUI toggleRow(title) */
 "Show WireGuard Settings" = "显示 WireGuard 设置";
 
@@ -3213,7 +3810,13 @@
 "SideStore communicates with on-device services over a local loopback VPN. Enable LocalDevVPN before verifying." = "SideStore 通过本地回环 VPN 与设备端服务通信。请先启用 LocalDevVPN 再进行验证。";
 
 /* No comment provided by engineer. */
+"SideStore could not determine this device's UDID: %1$@\n\nPlease replace your pairing using iloader or idevice_pair." = "SideStore 无法确定此设备的 UDID：%1$@\n\n请使用 iloader 或 idevice_pair 重新配对。";
+
+/* No comment provided by engineer. */
 "SideStore does not have detailed information for these entitlements." = "SideStore 没有这些权限的详细信息。";
+
+/* No comment provided by engineer. */
+"SideStore is unable to reach the device endpoint:\n%1$@\n\nPlease check your Connection Configuration in Settings." = "SideStore 无法访问设备端点：\n%1$@\n\n请在设置中检查你的连接配置。";
 
 /* No comment provided by engineer. */
 "SideStore News" = "SideStore 动态";
@@ -3234,10 +3837,16 @@
 "SideStore Verbose Logging" = "SideStore 详细日志";
 
 /* No comment provided by engineer. */
+"SideStore was denied permission to launch %1$@." = "SideStore 未获准启动 %1$@。";
+
+/* No comment provided by engineer. */
 "SideStore was installed by a different signing tool (like Xcode or AltStore)." = "SideStore 是由其他签名工具（如 Xcode 或 AltStore）安装的。";
 
 /* No comment provided by engineer. */
 "SideStore's database could not be saved." = "SideStore 的数据库无法保存。";
+
+/* No comment provided by engineer. */
+"SideStore's shared app group “%1$@” could not be accessed." = "无法访问 SideStore 的共享 App Group“%1$@”。";
 
 /* No comment provided by engineer. */
 "SideStore.conf missing!" = "缺少 SideStore.conf！";
@@ -3273,10 +3882,19 @@
 "Signed out of Apple ID. You can now sign back in with fresh provisioning." = "已退出 Apple ID。现在可以重新登录以获取全新的配置描述文件。";
 
 /* No comment provided by engineer. */
+"Signer: %@" = "签名者：%1$@";
+
+/* No comment provided by engineer. */
 "Signing certificate & device registration pending" = "签名证书与设备注册待处理";
 
 /* No comment provided by engineer. */
 "Signing certificate mismatch detected." = "检测到签名证书不匹配。";
+
+/* SwiftUI InfoRow(label) */
+"Signing Rules" = "签名规则";
+
+/* SwiftUI InfoRow(label) */
+"Size" = "大小";
 
 /* No comment provided by engineer. */
 "Skip" = "跳过";
@@ -3304,6 +3922,12 @@
 
 /* SwiftUI confirmationDialog */
 "Sort Certificates" = "证书排序";
+
+/* SwiftUI Button ternary */
+"Sort: Name (A to Z)" = "排序：名称（升序）";
+
+/* SwiftUI Button ternary */
+"Sort: Name (Z to A)" = "排序：名称（降序）";
 
 /* No comment provided by engineer. */
 "Source File" = "源文件";
@@ -3350,7 +3974,7 @@
 /* No comment provided by engineer. */
 "Starting…" = "正在启动…";
 
-/* SwiftUI detailRow(title) */
+/* SwiftUI InfoRow(label) */
 "Status" = "状态";
 
 /* SwiftUI Text */
@@ -3383,6 +4007,12 @@
 /* SwiftUI alert */
 "Success" = "成功";
 
+/* No comment provided by engineer. */
+"Success!" = "成功！";
+
+/* No comment provided by engineer. */
+"Successfully paired with %1$@ (%2$@)!\nPairing file saved to documents." = "已成功与 %1$@（%2$@）配对！\n配对文件已存储到“文件”。";
+
 /* SwiftUI Text */
 "Suffix (R) indicates the certificate is registered remotely on Apple's developer portal." = "后缀 (R) 表示该证书已远程注册到 Apple 开发者网站。";
 
@@ -3398,6 +4028,18 @@
 /* No comment provided by engineer. */
 "Switch to %@" = "切换到 %@";
 
+/* SwiftUI Label ternary */
+"Switch to Bundle Info.plist" = "切换到 Bundle Info.plist";
+
+/* SwiftUI Label ternary */
+"Switch to Bundle Profile" = "切换到 Bundle 描述文件";
+
+/* SwiftUI Label ternary */
+"Switch to Resigned Info.plist" = "切换到重签 Info.plist";
+
+/* SwiftUI Label ternary */
+"Switch to Resigned Profile" = "切换到重签描述文件";
+
 /* SwiftUI Text */
 "Switching to App Bundle prioritizes storage efficiency by transferring the app bundle directly without packaging a temporary IPA, but transfer speeds will be noticeably slower." = "切换到“App Bundle”以提高存储效率：直接传输应用包而不打包临时 IPA，但传输速度会明显变慢。";
 
@@ -3405,7 +4047,7 @@
 "Switching to Resigned IPA prioritizes install speed (~40% faster) by packaging an uncompressed IPA for fast transfer, but temporarily uses additional disk space during packaging." = "切换到“Resigned IPA”以提高安装速度（约快 40%）：打包未压缩的 IPA 以加快传输，但打包期间会临时占用额外磁盘空间。";
 
 /* SwiftUI standaloneStepToggles entry */
-"Sync App IDs" = "同步 App ID";
+"Sync App IDs" = "同步 App IDs";
 
 /* SwiftUI identifierRow(label) */
 "SystemBUID" = "系统 BUID";
@@ -3414,16 +4056,38 @@
 "Tap a permission to learn more." = "轻点某项权限以了解更多。";
 
 /* No comment provided by engineer. */
+"Tap Start to advertise this device on the local network." = "轻点“启动”即可在局域网中广播此设备。";
+
+/* No comment provided by engineer. */
 "Tap to view progress." = "轻点查看进度。";
 
 /* No comment provided by engineer. */
 "Tap to view source errors." = "轻点查看软件源错误。";
 
+/* SwiftUI Text ternary */
+/* DO NOT TRANSLATE */
+"TCP" = "TCP";
+
 /* SwiftUI Picker */
 "Team App ID" = "团队 App ID";
 
+/* SwiftUI InfoRow(label) */
+"Team ID" = "团队 ID";
+
+/* No comment provided by engineer. */
+"Team ID: %@" = "团队 ID：%1$@";
+
+/* SwiftUI ProfileInfoRow(label) */
+"Team Identifier" = "团队标识符";
+
+/* SwiftUI InfoRow(label) */
+"Team Name" = "团队名称";
+
 /* No comment provided by engineer. */
 "TECHY THINGS" = "技术相关";
+
+/* No comment provided by engineer. */
+"Temporary Directory (tmp)" = "临时目录（tmp）";
 
 /* SwiftUI Label */
 "Test Connection (Ping)" = "测试连接（Ping）";
@@ -3450,10 +4114,19 @@
 "the app" = "该应用";
 
 /* No comment provided by engineer. */
+"The app bundle could not be found: %1$@" = "找不到应用 bundle：%1$@";
+
+/* No comment provided by engineer. */
 "The app group '%@' does not match the app's bundle ID casing. Would you like to correct it to '%@'?" = "App Group“%1$@”与应用 Bundle ID 的大小写不一致。是否将其更正为“%2$@”？";
 
 /* No comment provided by engineer. */
+"The app is in an invalid format: %1$@" = "应用格式无效：%1$@";
+
+/* No comment provided by engineer. */
 "The app you are installing has a bundle ID (%@) that does not match the active app (%@). Would you like to proceed?" = "你正在安装的应用的 Bundle ID（%1$@）与当前已启用的应用（%2$@）不一致。是否继续？";
+
+/* No comment provided by engineer. */
+"The app's Info.plist could not be found: %1$@" = "找不到应用的 Info.plist：%1$@";
 
 /* No comment provided by engineer. */
 "The bundle ID does not match the one specified by the source." = "Bundle ID 与软件源中指定的不一致。";
@@ -3469,6 +4142,9 @@
 
 /* No comment provided by engineer. */
 "The cached versions for %@ do not match the source." = "%@ 的缓存版本与软件源不一致。";
+
+/* No comment provided by engineer. */
+"The current pairing file is invalid. Reason: %1$@\n\nPlease make sure to input a valid pairing file! If the issue persists, replace your pairing with iloader or idevice_pair." = "当前配对文件无效。原因：%1$@\n\n请务必导入有效的配对文件！如果问题仍然存在，请使用 iloader 或 idevice_pair 重新配对。";
 
 /* No comment provided by engineer. */
 "The database on disk was created with a newer version of SideStore. Downgrading the database schema is not supported. Please update SideStore or reset your database." = "磁盘上的数据库由更新版本的 SideStore 创建。不支持降级数据库结构。请更新 SideStore 或重置数据库。";
@@ -3490,6 +4166,9 @@
 
 /* No comment provided by engineer. */
 "The file size of %@ (%@) does not match the size specified by the source (%@)." = "%1$@ 的文件大小（%2$@）与软件源指定的大小（%3$@）不一致。";
+
+/* No comment provided by engineer. */
+"The following action(s) from sign-in are required to complete account setup:\n\n%1$@" = "需要完成以下来自登录的操作以完成账户设置：\n\n%1$@";
 
 /* No comment provided by engineer. */
 "The following apps have been flagged:" = "以下应用已被标记：";
@@ -3540,6 +4219,12 @@
 "The signing certificate used to install SideStore was revoked on the Apple Developer portal." = "用于安装 SideStore 的签名证书已在 Apple 开发者网站上被吊销。";
 
 /* No comment provided by engineer. */
+"The signing certificate used to install “%1$@” has expired. Please re-sign or reinstall the app." = "用于安装“%1$@”的签名证书已过期。请重新签名或重新安装该应用。";
+
+/* No comment provided by engineer. */
+"The signing certificate used to install “%1$@” was revoked on the Apple Developer portal. Please re-sign or reinstall the app." = "用于安装“%1$@”的签名证书已在 Apple 开发者网站上被吊销。请重新签名或重新安装该应用。";
+
+/* No comment provided by engineer. */
 "The source “%@” contains %@ for %@." = "软件源“%1$@”中 %3$@ 存在%2$@。";
 
 /* No comment provided by engineer. */
@@ -3567,16 +4252,40 @@
 "These updates don't support iOS %@. Please update your device to the latest iOS version to install them." = "这些更新不支持 iOS %@。请将设备更新到最新的 iOS 版本后再安装。";
 
 /* No comment provided by engineer. */
+"this App Group" = "此 App Group";
+
+/* No comment provided by engineer. */
+"this App ID" = "此 App ID";
+
+/* No comment provided by engineer. */
+"this certificate" = "此证书";
+
+/* SwiftUI Text ternary */
+"This certificate type requires a paid Apple Developer account." = "此证书类型需要付费的 Apple 开发者账户。";
+
+/* No comment provided by engineer. */
 "This device is running iOS %@, but %@" = "本设备运行的是 iOS %1$@，但 %2$@";
 
 /* SwiftUI Text */
 "This item will be permanently removed." = "此项目将被永久移除。";
 
 /* No comment provided by engineer. */
+"This profile" = "此描述文件";
+
+/* No comment provided by engineer. */
+"this profile" = "此描述文件";
+
+/* No comment provided by engineer. */
+"This provisioning profile contains %1$lld developer certificate(s), but none match any signing certificates in SideStore.\n\nContinuing means this profile will not be usable for signing apps until a matching signing certificate with private key is imported." = "此描述文件包含 %1$lld 个开发者证书，但均与 SideStore 中的任何签名证书都不匹配。\n\n继续导入意味着，在导入带有私钥的匹配签名证书之前，此描述文件无法用于签名应用。";
+
+/* No comment provided by engineer. */
 "This reinstallation registers the new signature with the OS and will terminate SideStore. You can reopen SideStore immediately once reinstallation is completed." = "此次重新安装会向系统注册新的签名，并将关闭 SideStore。安装完成后可立即重新打开 SideStore。";
 
 /* No comment provided by engineer. */
 "This will also erase any backup data for this app." = "这也会删除此应用的所有备份数据。";
+
+/* No comment provided by engineer. */
+"This will permanently delete all %1$lld provisioning profile(s) for team '%2$@' on Apple's developer portal. SideStore will automatically generate fresh profiles on next app install or refresh." = "此操作将永久删除团队“%2$@”在 Apple 开发者网站上的全部 %1$lld 个描述文件。SideStore 会在下次安装或刷新应用时自动生成新的描述文件。";
 
 /* No comment provided by engineer. */
 "This will remove all temporary files as well as backups for uninstalled apps." = "这将移除所有临时文件以及已卸载应用的备份。";
@@ -3626,14 +4335,23 @@
 /* SwiftUI Text */
 "Total" = "总计";
 
+/* SwiftUI InfoRow(label) */
+"Total Sealed Files" = "封存文件总数";
+
 /* SwiftUI Text */
 "Total Space:" = "总空间：";
 
 /* No comment provided by engineer. */
 "Try Again" = "重试";
 
+/* SwiftUI ConfigRow(label) */
+"Tunnel Iface IP" = "隧道接口 IP";
+
 /* SwiftUI networkConfigRow(label) */
 "Tunnel IP" = "隧道 IP";
+
+/* SwiftUI ConfigRow(label) */
+"Tunnel Peer IP" = "隧道对端 IP";
 
 /* SwiftUI textFieldRow(title) */
 "Turn Off Base Delay" = "关闭数据后的基础延迟";
@@ -3659,8 +4377,15 @@
 /* SwiftUI Text */
 "Type: " = "类型：";
 
+/* No comment provided by engineer. */
+"Type: %@" = "类型：%1$@";
+
 /* SwiftUI Text */
 "UDID is a 25-character or 40-character unique device identifier." = "UDID 是 25 位或 40 位的唯一设备标识符。";
+
+/* SwiftUI Text ternary */
+/* DO NOT TRANSLATE */
+"UDP" = "UDP";
 
 /* No comment provided by engineer. */
 "Unable to access the shared App Group container. Refusing to create or use a private sandbox fallback database." = "无法访问共享的 App Group 容器。拒绝创建或使用私有的沙盒备用数据库。";
@@ -3710,10 +4435,13 @@
 /* No comment provided by engineer. */
 "Underlying Errors" = "底层错误";
 
+/* SwiftUI Label ternary */
+"Unhide" = "取消隐藏";
+
 /* No comment provided by engineer. */
 "Uninstall from device" = "从设备卸载";
 
-/* No comment provided by engineer. */
+/* SwiftUI DependencyRow(subtitle) ternary */
 "Unknown" = "未知";
 
 /* No comment provided by engineer. */
@@ -3721,6 +4449,9 @@
 
 /* No comment provided by engineer. */
 "Unknown Source" = "未知软件源";
+
+/* SwiftUI DependencyRow(subtitle) ternary */
+"Unreachable" = "无法访问";
 
 /* No comment provided by engineer. */
 "Unsupported iOS Version" = "不支持的 iOS 版本";
@@ -3730,6 +4461,18 @@
 
 /* No comment provided by engineer. */
 "Unsupported Updates Available" = "有不支持的更新";
+
+/* No comment provided by engineer. */
+"until it expires automatically after the remaining days of its usual 7-day validity." = "在通常 7 天有效期的剩余天数结束后自动过期。";
+
+/* No comment provided by engineer. */
+"until it expires automatically in %lld days (from its usual 7-day validity)." = "在 %lld 天（基于通常的 7 天有效期）后自动过期。";
+
+/* No comment provided by engineer. */
+"until it expires automatically in 1 day (from its usual 7-day validity)." = "在 1 天（基于通常的 7 天有效期）后自动过期。";
+
+/* SwiftUI DependencyRow(subtitle) ternary */
+"Unverified / Missing" = "未验证 / 缺失";
 
 /* No comment provided by engineer. */
 "Update" = "更新";
@@ -3773,8 +4516,15 @@
 /* SwiftUI navigationTitle */
 "User Customizations" = "用户自定义";
 
+/* SwiftUI InfoRow(label) */
+"Uses Main Profile" = "使用主描述文件";
+
 /* No comment provided by engineer. */
 "Utilities" = "工具";
+
+/* SwiftUI ProfileInfoRow(label) */
+/* DO NOT TRANSLATE */
+"UUID" = "UUID";
 
 /* SwiftUI Text */
 "v0.6.0 • Installed" = "v0.6.0 • 已安装";
@@ -3809,6 +4559,9 @@
 /* No comment provided by engineer. */
 "Verification Method" = "验证方式";
 
+/* SwiftUI DependencyRow(subtitle) ternary */
+"Verified" = "已验证";
+
 /* SwiftUI pipelineStepToggles entry */
 "Verify App" = "校验应用";
 
@@ -3821,7 +4574,7 @@
 /* No comment provided by engineer. */
 "Verifying account status..." = "正在验证账户状态…";
 
-/* SwiftUI Text */
+/* SwiftUI InfoRow(label) */
 "Version" = "版本";
 
 /* SideStore Version */
@@ -3829,6 +4582,12 @@
 
 /* No comment provided by engineer. */
 "Version %@" = "版本 %@";
+
+/* No comment provided by engineer. */
+"Version 1 (SHA-1)" = "版本 1（SHA-1）";
+
+/* No comment provided by engineer. */
+"Version 2 (SHA-256)" = "版本 2（SHA-256）";
 
 /* SwiftUI sectionHeader(title) */
 "VERSIONING" = "版本";
@@ -3868,7 +4627,19 @@
 "Visualization Mode" = "可视化模式";
 
 /* No comment provided by engineer. */
+"VPN Connection Error:\n%1$@\n\nPlease make sure LocalDevVPN is connected and running properly." = "VPN 连接错误：\n%1$@\n\n请确保 LocalDevVPN 已正确连接并正在运行。";
+
+/* SwiftUI DependencyRow(title) */
+"VPN Tunnel (utun)" = "VPN 隧道（utun）";
+
+/* No comment provided by engineer. */
+"Waiting for connection..." = "等待连接……";
+
+/* No comment provided by engineer. */
 "Warning" = "警告";
+
+/* No comment provided by engineer. */
+"Warning: Deleting %1$@%2$@ does not free up an App ID slot.\n\nThis App ID will become reserved and will not be available for use %3$@\n\nAre you sure you want to delete it?" = "警告：删除 %1$@%2$@ 不会释放 App ID 名额。\n\n此 App ID 将被保留，在 %3$@ 之前不可使用。\n\n确定要删除它吗？";
 
 /* UIAlertController title */
 "WARNING: Outdated anisette server" = "警告：Anisette 服务器版本过旧";
@@ -3884,6 +4655,9 @@
 
 /* SwiftUI Text */
 "When SideStore triggers JIT, SideJITServer sends the debug attach signal and enables Just-In-Time execution instantly." = "当 SideStore 触发 JIT 时，SideJITServer 会发送调试附加信号并立即启用即时编译执行。";
+
+/* SwiftUI DependencyRow(subtitle) ternary */
+"Wi-Fi Active" = "Wi-Fi 已连接";
 
 /* SwiftUI Text */
 "Widget Log" = "小组件日志";
@@ -3927,8 +4701,20 @@
 /* SwiftUI Text */
 "Wrap File Names" = "换行文件名";
 
+/* SwiftUI Label ternary */
+"Wrap: Off" = "自动换行：关";
+
+/* SwiftUI Label ternary */
+"Wrap: On" = "自动换行：开";
+
 /* SwiftUI Text */
 "X.509 Fields" = "X.509 字段";
+
+/* No comment provided by engineer. */
+"Xcode (Team Profile)" = "Xcode（团队描述文件）";
+
+/* SwiftUI Text ternary */
+"Xcode Managed" = "Xcode 管理";
 
 /* SwiftUI headerFieldRow(title) */
 "Xcode Version" = "Xcode 版本";
@@ -3939,6 +4725,12 @@
 
 /* SwiftUI Text */
 "YES" = "是";
+
+/* No comment provided by engineer. */
+"Yes" = "是";
+
+/* No comment provided by engineer. */
+"Yes (Xcode Cloud)" = "是（Xcode Cloud）";
 
 /* No comment provided by engineer. */
 "Yesterday" = "昨天";
@@ -3959,7 +4751,16 @@
 "You're All Set!" = "一切就绪！";
 
 /* No comment provided by engineer. */
+"Your active custom/third-party signing certificate (Team: %1$@) has expired.\n\nIf you did not intend to use a custom certificate, please reset it in Settings -> Advanced -> Certificates." = "你当前生效的自定义/第三方签名证书（团队：%1$@）已过期。\n\n如果你并非有意使用自定义证书，请在 设置 -> 高级设置 -> 证书 中重置。";
+
+/* No comment provided by engineer. */
+"Your active custom/third-party signing certificate (Team: %1$@) was revoked on the Developer Portal.\n\nIf you did not intend to use a custom certificate, please reset it in Settings -> Advanced -> Certificates." = "你当前生效的自定义/第三方签名证书（团队：%1$@）已在开发者网站上被吊销。\n\n如果你并非有意使用自定义证书，请在 设置 -> 高级设置 -> 证书 中重置。";
+
+/* No comment provided by engineer. */
 "Your device is not yet registered under this developer team. Apps cannot be installed or refreshed until registration is completed. You can complete this later in Settings." = "你的设备尚未在该开发者团队下注册。完成注册前无法安装或刷新应用。你可以稍后在“设置”中完成注册。";
+
+/* No comment provided by engineer. */
+"Your pledge is no longer active. Please renew it to continue using %1$@ normally." = "你的赞助已失效。请续订以正常使用 %1$@。";
 
 /* No comment provided by engineer. */
 "Your saved preference is **%@**, but the provided pairing file is **%@**.\n\nDo you want to switch and accept **%@** as your current protocol?" = "你保存的偏好为 **%1$@**，但所提供的配对文件为 **%2$@**。\n\n是否切换并接受 **%3$@** 作为当前协议？";

@@ -17,9 +17,6 @@
 1.0.0
 15.0
 ANISETTE
-App Groups
-App ID
-App IDs
 Apple ID
 Apple TV
 Apple Watch
@@ -43,11 +40,19 @@ ms
 •
 ••••••••••••••••••••••••••••
 ⚠️ 
-
 # --- Kept English from the LocalizedStringKey helper pass ---
 # The other 138 keys from that pass are now translated in
 # translations_zh_Hans.tsv; these three stay verbatim because they are
 # all-caps protocol names or an Apple header name, not prose.
 APPLE AUTH (IDMSA)
-App ID Key
 GRANDSLAM AUTH (GSA)
+Bundle ID
+CDHash
+UUID
+App ID
+App IDs
+App ID Key
+App Group
+App Groups
+TCP
+UDP

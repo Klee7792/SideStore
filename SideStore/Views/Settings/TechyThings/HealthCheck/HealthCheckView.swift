@@ -107,8 +107,13 @@ struct HealthCheckView: View {
                 HStack {
                     Text("Connection Mode")
                     Spacer()
-                    Text(viewModel.connectionMode == .localVPN ? "Local VPN" : "Remote Server")
-                        .foregroundColor(.secondary)
+                    if viewModel.connectionMode == .localVPN {
+                        Text("Local VPN")
+                            .foregroundColor(.secondary)
+                    } else {
+                        Text("Remote Server")
+                            .foregroundColor(.secondary)
+                    }
                 }
                 
                 if viewModel.connectionMode == .localVPN {
@@ -118,8 +123,13 @@ struct HealthCheckView: View {
                     HStack {
                         Text("Override Status")
                         Spacer()
-                        Text(viewModel.overrideTunnelPeerEffective ? "Active" : "Inactive")
-                            .foregroundColor(viewModel.overrideTunnelPeerEffective ? .green : .secondary)
+                        if viewModel.overrideTunnelPeerEffective {
+                            Text("Active")
+                                .foregroundColor(.green)
+                        } else {
+                            Text("Inactive")
+                                .foregroundColor(.secondary)
+                        }
                     }
                     HStack {
                         Text("Active Protocol")
@@ -173,8 +183,8 @@ struct HealthCheckView: View {
 }
 
 struct DependencyRow: View {
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
     let isSatisfied: Bool?
     var isOptional: Bool = false
     
@@ -212,14 +222,14 @@ struct DependencyRow: View {
 }
 
 struct ConfigRow: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String?
     
     var body: some View {
         HStack {
             Text(label)
             Spacer()
-            Text(value ?? "N/A")
+            Text(verbatim: value ?? NSLocalizedString("N/A", comment: ""))
                 .foregroundColor(.secondary)
         }
     }
@@ -233,11 +243,11 @@ struct InterfaceRow: View {
     }
     
     private var ipv4Host: String {
-        hasIPv4 ? iface.ip : "N/A"
+        hasIPv4 ? iface.ip : NSLocalizedString("N/A", comment: "")
     }
     
     private var ipv4Mask: String {
-        !iface.subnet.isEmpty ? iface.subnet : "N/A"
+        !iface.subnet.isEmpty ? iface.subnet : NSLocalizedString("N/A", comment: "")
     }
     
     private var ipv6Address: String {
@@ -247,7 +257,7 @@ struct InterfaceRow: View {
         if iface.ip.contains(":") {
             return iface.ip
         }
-        return "N/A"
+        return NSLocalizedString("N/A", comment: "")
     }
     
     var body: some View {
@@ -280,12 +290,12 @@ struct InterfaceRow: View {
                     .foregroundColor(.secondary)
                     .frame(width: 36, alignment: .leading)
                 
-                Text(ipv4Host)
+                Text(verbatim: ipv4Host)
                     .font(.system(.caption, design: .monospaced))
                     .foregroundColor(hasIPv4 ? .primary : .secondary)
                 
                 if hasIPv4 {
-                    Text("(\(ipv4Mask))")
+                    Text(verbatim: String(format: NSLocalizedString("(%@)", comment: ""), ipv4Mask))
                         .font(.caption2)
                         .foregroundColor(.secondary)
                 }
@@ -297,9 +307,9 @@ struct InterfaceRow: View {
                     .foregroundColor(.secondary)
                     .frame(width: 36, alignment: .leading)
                 
-                Text(ipv6Address)
+                Text(verbatim: ipv6Address)
                     .font(.system(.caption2, design: .monospaced))
-                    .foregroundColor(ipv6Address != "N/A" ? .primary : .secondary)
+                    .foregroundColor(ipv6Address != NSLocalizedString("N/A", comment: "") ? .primary : .secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

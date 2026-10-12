@@ -24,13 +24,13 @@
 | Signing Certificate | 签名证书 | |
 | Active Signing Certificate | 当前生效的签名证书 | |
 | Team ID | 团队 ID | |
-| App ID | App ID | 专有名词，保留原文（含复数 App IDs）。 |
+| App ID | App ID | **专有名词，保留原文**（含复数 `App IDs`）。2026-10-12 用户两次确认：先要求译「应用 ID」，半小时后推翻——「我不应该过度翻译」。周边文案照译（`Registered App IDs (%lld)` → `已注册的 App IDs（%lld）`），术语本身不译。 |
 | Bundle ID | Bundle ID | 保留原文；Bundle Identifier 作为标签时同样保留。 |
 | Entitlement | 权限 | 不要译成“授权/权益”。 |
 | Permissions | 权限 | 与 Entitlement 在中文里同形，需按上下文区分时可用「权限（Entitlement）」。 |
 | Privacy Permission | 隐私权限 | |
 | App Extension | 应用扩展 | 复数“应用扩展”；单复数在中文不区分时保持同一译法。 |
-| App Group | App Group | 保留原文。 |
+| App Group | App Group | 与 App ID 同批，保留原文（`App Groups` 同）。周边文案照译：`App Group Container (%@)` → `App Group 容器（%1$@）`。 |
 | UDID | UDID | 保留原文。 |
 | Refresh | 刷新 | |
 | Refresh Attempts | 刷新记录 | 特指 Settings 里那张刷新历史表。 |
@@ -40,6 +40,7 @@
 | Resign | 重新签名 | 与 Sign 区分时必须用“重新签名”。 |
 | Reinstall | 重新安装 | |
 | Activate / Deactivate | 启用 / 停用 | |
+| Disable | 禁用 | 与「停用」的分工：`Activate/Deactivate` 语境（证书、设备、账号）用「停用」；开关类操作用「禁用」。典型：设置页「禁用空闲超时」开关与其底部说明必须一致（第六轮已将说明从「停用空闲超时」改为「禁用空闲超时」）。 |
 | Active / Inactive | 已启用 / 已停用 | |
 | Onboarding | 引导流程 | 单独作标题时可简称“引导”。 |
 | Toast | 轻提示 | UI 控件名，仅在需要指代控件时使用。 |
@@ -60,7 +61,8 @@
   `Files`（译作“文件”应用时保留引号）、`Keychain`（译作“钥匙串”）、
   `X.509`、`XML`、`Info.plist`、`Mach-O`
 * 技术标识符：`ADI`、`adi.pb`、`SideStore.conf`、`BASE64_CERT`、`UUID`、
-  `SHA-1`、`SHA-256`、`IPv4`、`IPv6`、`UDP`、`TCP`、`PIN`、`SMS`
+  `SHA-1`、`SHA-256`、`IPv4`、`IPv6`、`UDP`、`TCP`、`PIN`、`SMS`、
+  `App ID` / `App IDs` / `App Group` / `App Groups` / `App ID Key`（见第 1 节）
 
 > **保留英文的词，大小写必须跟随源码。**
 > 原 UI 用全大写作为分区标题的设计语言时（如 `ANISETTE`、`SIDESIGN`、
@@ -214,6 +216,45 @@ python scripts/i18n/extract_strings.py render    # 渲染 Localizable.strings
 python scripts/i18n/validate_strings.py          # 五道质量关卡，输出 IS_PASS
 ```
 
+### 5.5 源码侧模式（第五、六轮加固，改代码前必读）
+
+以下四种写法会让字符串**查不到本地化表**（静默退回英文），抽取器也抽不到。
+第六轮已把 `OperationError.swift`、`HealthCheckView.swift`、
+`StorageExplorer*`、`DeveloperServices/*`、`WirelessPair*`、`AppInfoView.swift`
+等大面积整改，新增代码必须沿用这些模式：
+
+1. **动态 key**：`NSLocalizedString("...\(value)")` 的 key 含运行时值，永远查不到。
+   必须拆成「静态模板 key + `String(format:)`」：
+   ```swift
+   // ❌ NSLocalizedString("Paired with \(name)", comment: "")
+   // ✅
+   String(format: NSLocalizedString("Paired with %1$@", comment: ""), name)
+   ```
+2. **`Text(String)` 不查表**：SwiftUI 的 `Text(_:)` 在参数是 `String` 时走
+   非本地化重载。展示层参数类型必须是 `LocalizedStringKey`（`InfoRow`、
+   `ProfileInfoRow`、`DependencyRow`、`ConfigRow` 的 label 均已按此修改）；
+   运行时拼好的字符串则显式走 `Text(verbatim:)`。
+3. **三元表达式**：`Text(cond ? "A" : "B")` 在 `LocalizedStringKey` 上下文能推断，
+   两个分支都会查表——抽取器从第六轮起支持这种写法（`ternary_branch_literals()`），
+   嵌套三元 `a ? x : (b ? y : z)` 也能覆盖。但**混合字面量与动态值**时
+   三元结果是 `String`（如 `device.identifier.isEmpty ? "Not Available" : device.identifier`
+   只有字面量那一支会查表），关键文案必须拆 if/else（第六轮
+   `AppIDsListView`、`DevicesListView` 等均已拆分）。
+   > 判定「是不是真三元」的三条护栏（否则会误抽）：区域必须有顶层 `?` **且其后有顶层 `:`**
+   > （排除 `??` 与可选链 `x as? String ?? "SideStore"`）；只收第一个实参
+   > （排除 `Label(title:..., systemImage:)` 的符号名）；字面量外层括号必须是「分组括号」
+   > 而非调用/下标/闭包（排除 `contains("_tcp")`、`dict["CFBundleDisplayName"]`）。
+4. **插值 `Text("...\(...)")` 被抽取器跳过**：统一转
+   `Text(verbatim: String(format: NSLocalizedString("...", comment: ""), ...))`。
+
+> `Text(someOptionalString ?? "fallback")` 这类**不能本地化**：`??` 左边是 `String`，
+> 整个表达式推断为 `String`，`Text` 走非本地化重载。抽取器会主动跳过这类 `??` 回退值
+> （如 `AnisetteServerList.swift` 的 `"No servers available."`），要译需先改源码。
+
+> `Dependencies/minimuxer` 子模块内的英文 reason 及 `"InvalidVPN: "` 等前缀
+> **不在本地化范围**（AGENTS.md 禁止改 `Dependencies/`）：模板可译，reason 本身
+> 保持英文，属预期行为。
+
 ---
 
 ## 6. 开发者界面术语（Anisette / 证书 / SideSign / 日志）
@@ -256,7 +297,9 @@ python scripts/i18n/validate_strings.py          # 五道质量关卡，输出 I
 
 * `APPLE AUTH (IDMSA)`
 * `GRANDSLAM AUTH (GSA)`
-* `App ID Key`（IDMS 头名，与既有 `App ID` 的处理保持一致）
+* `App ID Key`（IDMS 头名，与 App ID 一并保留原文）
+
+> 曾把 `App ID Key` 译成「应用 ID 密钥」，2026-10-12 随 App ID 术语一起回退。
 
 **section header 的大小写规则在本批同样生效**：被译成中文的
 （`DEVICE & IDENTITY` → `设备与身份`、`ACTIONS` → `操作`）没有大小写问题；
@@ -273,14 +316,18 @@ python scripts/i18n/validate_strings.py          # 五道质量关卡，输出 I
   其中 4 条在 Swift 源码里完全搜不到、只存在于 xib。
   要生效需要：开启 Base Internationalization → 导出各 xib 的 strings →
   **重新建立 key 映射**（ibtool 生成的 key 是 ObjectID，不是这里的文本 key）。
-* **带插值的 `Text("...\(...)")`**：共 160 处，需改造为
-  `Text("Key") + Text(value)` 或 `String(localized:)` 之后才能翻译。
+* **带插值的 `Text("...\(...)")`**：第五、六轮已按 §5.5 模式 4 大面积整改，
+  剩余约 97 处未抽取（见 `extracted.json` 的 `report.skipped_interpolated`），
+  后续按同样模式逐个收敛。
 * **动态 key**：`AltStore/Extensions/String+Localization.swift` 的
   `String(formatted:comment:)` 与 `systemLocalizedString()` 把变量直接当 key 传给
   `NSLocalizedString`，本质不可抽取，本期**未改动该文件**。
-  另有 3 处 `NSLocalizedString` 传动态 key（见 `extracted.json` 的
-  `report.skipped_dynamic`）。
+* **News（动态）标签页不可本地化**：内容来自 CoreData `NewsItem`，由远程软件源
+  JSON 的 `news` 字段刷新写入，属数据而非界面文案，译文随源语言。
+  巨魔（TrollStore）安装下该页为空是源刷新失败（同一 VPN 报错导致
+  `updateAllSources` 失败、无缓存 NewsItem）所致，与本地化无关。
 * **复数/数量变化**：需要 `Localizable.stringsdict`（如 “%d apps” 的单复数）。
+  现有 `1 day` / `%lld days` 双 key 是过渡方案。
 * `AltWidget` / `SideBackup` 两个 target 的界面文案。
 
 ---

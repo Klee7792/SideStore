@@ -109,11 +109,17 @@ struct ProfileManagementView: View {
                                 Spacer()
                             }
                             .padding(.vertical, 8)
+                    } else {
+                        if searchText.isEmpty {
+                            Text("No provisioning profiles installed. Tap '+' to import or pull to refresh.")
+                                .foregroundColor(.secondary)
+                                .font(.subheadline)
                         } else {
-                            Text(searchText.isEmpty ? "No provisioning profiles installed. Tap '+' to import or pull to refresh." : "No matching provisioning profiles found.")
+                            Text("No matching provisioning profiles found.")
                                 .foregroundColor(.secondary)
                                 .font(.subheadline)
                         }
+                    }
                     } else {
                         ForEach(filteredProfiles, id: \.uuid) { profile in
                             NavigationLink(destination: ProvisioningProfileDetailView(profile: profile, profileURL: ProfileManager.shared.profileURL(for: profile.uuid), certificatesViewModel: certificatesViewModel)) {
@@ -225,7 +231,7 @@ struct ProfileManagementView: View {
                 defer { url.stopAccessingSecurityScopedResource() }
                 handleFileSelected(at: url)
             case .failure(let error):
-                viewModel.showToast("Import canceled: \(error.localizedDescription)")
+                viewModel.showToast(String(format: NSLocalizedString("Import canceled: %1$@", comment: ""), error.localizedDescription))
             }
         }
         .sheet(isPresented: Binding<Bool>(
@@ -255,7 +261,7 @@ struct ProfileManagementView: View {
             case .signable(let certName, _):
                 return Alert(
                     title: Text("Link Signing Certificate?"),
-                    message: Text("Found matching signing certificate '\(certName)' with private key in SideStore.\n\nWould you like to link and save this profile?"),
+                    message: Text(verbatim: String(format: NSLocalizedString("Found matching signing certificate '%1$@' with private key in SideStore.\n\nWould you like to link and save this profile?", comment: ""), certName)),
                     primaryButton: .default(Text("Link & Save")) {
                         commitImport(pending.profile)
                     },
@@ -264,7 +270,7 @@ struct ProfileManagementView: View {
             case .publicOnly(let certName, _):
                 return Alert(
                     title: Text("Missing Private Key"),
-                    message: Text("Found certificate '\(certName)' in this profile, but no matching private key (.p12) was found in SideStore.\n\nContinuing means this profile will not be usable for signing apps until a matching signing certificate with private key is imported."),
+                    message: Text(verbatim: String(format: NSLocalizedString("Found certificate '%1$@' in this profile, but no matching private key (.p12) was found in SideStore.\n\nContinuing means this profile will not be usable for signing apps until a matching signing certificate with private key is imported.", comment: ""), certName)),
                     primaryButton: .destructive(Text("Import Anyway")) {
                         commitImport(pending.profile)
                     },
@@ -273,7 +279,7 @@ struct ProfileManagementView: View {
             case .noMatch(let count):
                 return Alert(
                     title: Text("No Matching Signing Certificate"),
-                    message: Text("This provisioning profile contains \(count) developer certificate(s), but none match any signing certificates in SideStore.\n\nContinuing means this profile will not be usable for signing apps until a matching signing certificate with private key is imported."),
+                    message: Text(verbatim: String(format: NSLocalizedString("This provisioning profile contains %1$lld developer certificate(s), but none match any signing certificates in SideStore.\n\nContinuing means this profile will not be usable for signing apps until a matching signing certificate with private key is imported.", comment: ""), count)),
                     primaryButton: .destructive(Text("Import Anyway")) {
                         commitImport(pending.profile)
                     },
@@ -284,7 +290,7 @@ struct ProfileManagementView: View {
         .alert(isPresented: $showDeleteConfirmation) {
             Alert(
                 title: Text("Delete Local Profile?"),
-                message: Text("Are you sure you want to delete '\(profileToDelete?.name ?? "this profile")' from local storage? Any apps assigned to this profile will revert to default."),
+                message: Text(verbatim: String(format: NSLocalizedString("Are you sure you want to delete '%1$@' from local storage? Any apps assigned to this profile will revert to default.", comment: ""), profileToDelete?.name ?? NSLocalizedString("this profile", comment: ""))),
                 primaryButton: .destructive(Text("Delete")) {
                     if let target = profileToDelete {
                         Task {
@@ -312,7 +318,7 @@ struct ProfileManagementView: View {
             }
             SwiftUI.Button("Cancel", role: .cancel) {}
         } message: {
-            Text("'\((profileToDelete?.name ?? "This profile"))' exists on the Apple Developer Portal. Do you want to delete it from Apple's servers as well, or only delete the local cache?")
+            Text(verbatim: String(format: NSLocalizedString("'%1$@' exists on the Apple Developer Portal. Do you want to delete it from Apple's servers as well, or only delete the local cache?", comment: ""), profileToDelete?.name ?? NSLocalizedString("This profile", comment: "")))
         }
         .alert("Error", isPresented: $viewModel.showErrorAlert) {
             SwiftUI.Button("OK", role: .cancel) { viewModel.errorMessage = nil }
@@ -496,7 +502,7 @@ private struct ProfileManagementRowView: View {
                         .foregroundColor(.orange)
                         .cornerRadius(6)
                 }
-                Text("Expires: \(formatDate(profile.expirationDate))")
+                Text(verbatim: String(format: NSLocalizedString("Expires: %@", comment: ""), formatDate(profile.expirationDate)))
                     .font(.caption)
                     .foregroundColor(isExpired ? .red : .secondary)
             }
@@ -516,7 +522,7 @@ private struct ProfileManagementRowView: View {
                     Image(systemName: "key.fill")
                         .font(.system(size: 9))
                         .foregroundColor(.secondary)
-                    Text("Signer: \(cert.name)")
+                    Text(verbatim: String(format: NSLocalizedString("Signer: %@", comment: ""), cert.name))
                         .font(.system(size: 10))
                         .foregroundColor(.secondary)
                         .lineLimit(1)
@@ -528,7 +534,7 @@ private struct ProfileManagementRowView: View {
                     Image(systemName: "app.badge.checkmark")
                         .font(.system(size: 9))
                         .foregroundColor(.blue)
-                    Text("Assigned: \(assignedApps.joined(separator: ", "))")
+                    Text(verbatim: String(format: NSLocalizedString("Assigned: %@", comment: ""), assignedApps.joined(separator: ", ")))
                         .font(.system(size: 10))
                         .foregroundColor(.blue)
                         .lineLimit(1)

@@ -27,7 +27,7 @@ struct MachOResourceViewer: View {
                     InfoRow(label: "Size", value: formatSize(url))
 
                     let archs = parser.architectures()
-                    InfoRow(label: "Architectures", value: archs.isEmpty ? "Unknown" : archs.joined(separator: ", "))
+                    InfoRow(label: "Architectures", value: archs.isEmpty ? NSLocalizedString("Unknown", comment: "") : archs.joined(separator: ", "))
 
                     if let platform = parser.platformType() {
                         InfoRow(label: "Platform", value: platform)
@@ -39,7 +39,7 @@ struct MachOResourceViewer: View {
 
                     InfoRow(
                         label: "Encrypted (DRM)",
-                        value: parser.isEncrypted() ? "Yes" : "No",
+                        value: parser.isEncrypted() ? NSLocalizedString("Yes", comment: "") : NSLocalizedString("No", comment: ""),
                         valueColor: parser.isEncrypted() ? .orange : .green
                     )
 

@@ -152,7 +152,7 @@ struct ConnectionConfigView: View {
                     } footer: {
                         HStack(alignment: .top, spacing: 0) {
                             Text("Note: ")
-                            Text("'Device IP' is mandatory. 'RemotePair Port' is optional (prefers auto-discovery or default \(String(AppConstants.Minimuxer.remotePairingPort)).")
+                            Text(verbatim: String(format: NSLocalizedString("'Device IP' is mandatory. 'RemotePair Port' is optional (prefers auto-discovery or default %@).", comment: ""), String(AppConstants.Minimuxer.remotePairingPort)))
                         }
                     }
                 }

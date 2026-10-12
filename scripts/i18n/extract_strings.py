@@ -123,6 +123,10 @@ LOCALIZABLE_FUNC_PARAMS: dict[str, frozenset[str | None]] = {
     "infoRow": frozenset({"label"}),          # PairingFileManagementView.swift:408
     "identifierRow": frozenset({"label"}),    # PairingFileManagementView.swift:386
     "networkConfigRow": frozenset({"label"}), # ConnectionConfigView.swift:352
+    "DependencyRow": frozenset({"title", "subtitle"}), # HealthCheckView.swift
+    "ConfigRow": frozenset({"label"}),        # HealthCheckView.swift
+    "InfoRow": frozenset({"label"}),          # AppInfoView.swift
+    "ProfileInfoRow": frozenset({"label"}),   # AppInfoView.swift
 }
 
 #: File-scope lookup tables whose elements are ``(name: LocalizedStringKey,
@@ -585,6 +589,116 @@ def has_label(tokens: list[Token], start: int, end: int, label: str) -> bool:
     return False
 
 
+def find_label_index(tokens: list[Token], start: int, end: int, label: str) -> int | None:
+    """Index of the ``label:`` identifier inside ``tokens[start:end]``, or ``None``."""
+    for index in range(start, end):
+        token: Token = tokens[index]
+        if token.kind == "ident" and token.value != label:
+            continue
+        if index + 2 >= len(tokens):
+            continue
+        if tokens[index + 1].kind != "op" or tokens[index + 1].value != ":":
+            continue
+        return index
+    return None
+
+
+#: Keywords that may precede a parenthesis without turning it into a call, so
+#: the literals inside stay visible to :func:`ternary_branch_literals`.
+GROUPING_KEYWORDS: frozenset[str] = frozenset(
+    {"if", "guard", "while", "for", "switch", "catch", "return", "in"}
+)
+
+
+def argument_region_end(tokens: list[Token], start: int, end: int) -> int:
+    """Index of the next top-level comma at or after ``start`` (or ``end``)."""
+    depth: int = 0
+    for index in range(start, end):
+        token: Token = tokens[index]
+        if token.kind != "op":
+            continue
+        if token.value in ("(", "[", "{"):
+            depth += 1
+        elif token.value in (")", "]", "}"):
+            depth -= 1
+        elif token.value == "," and depth == 0:
+            return index
+    return end
+
+
+def ternary_branch_literals(
+    tokens: list[Token], start: int, end: int
+) -> list[tuple[str, int]]:
+    """String literals that are branches of a top-level ternary in the region.
+
+    ``cond ? "A" : "B"`` infers ``LocalizedStringKey`` from the contextual
+    type, so every literal branch is a translation key even though the value
+    is not a plain literal. Guards against false positives:
+
+    * the region must contain a top-level ``?`` **followed by** a top-level
+      ``:`` -- this excludes ``??`` coalescing and optional chaining
+      (``url?.lastPathComponent ?? "Text"``, ``x as? String ?? "SideStore"``);
+    * the caller must already have trimmed the region to a single argument
+      (``argument_region_end``), so sibling labelled arguments such as
+      ``systemImage:`` never leak in;
+    * a literal is only kept when every bracket enclosing it is a *grouping*
+      parenthesis. Literals inside a call (``contains("_tcp")``), a subscript
+      (``dict["CFBundleDisplayName"]``) or a closure are runtime values, while
+      the branches of a nested ternary ``a ? x : (b ? y : z)`` sit in a
+      grouping parenthesis and are still keys.
+    """
+    depth: int = 0
+    question_index: int = -1
+    colon_index: int = -1
+    for index in range(start, end):
+        token: Token = tokens[index]
+        if token.kind != "op":
+            continue
+        if token.value in ("(", "[", "{"):
+            depth += 1
+        elif token.value in (")", "]", "}"):
+            depth -= 1
+        elif depth == 0 and token.value == "?" and question_index < 0:
+            question_index = index
+        elif depth == 0 and token.value == ":" and question_index >= 0:
+            colon_index = index
+            break
+    if question_index < 0 or colon_index < 0:
+        return []
+
+    literals: list[tuple[str, int]] = []
+    stack: list[str] = []
+    for index in range(start, end):
+        token: Token = tokens[index]
+        if token.kind == "op":
+            if token.value in ("(", "[", "{"):
+                previous: Token | None = tokens[index - 1] if index > start else None
+                if token.value == "[":
+                    stack.append("subscript")
+                elif token.value == "{":
+                    stack.append("closure")
+                elif (
+                    previous is not None
+                    and previous.kind == "ident"
+                    and previous.value not in GROUPING_KEYWORDS
+                ):
+                    stack.append("call")
+                else:
+                    stack.append("grouping")
+                continue
+            if token.value in (")", "]", "}"):
+                if stack:
+                    stack.pop()
+                continue
+        if (
+            token.kind == "string"
+            and token.value
+            and all(kind == "grouping" for kind in stack)
+        ):
+            literals.append((token.value, index))
+    return literals
+
+
 def extract_from_swift(path: Path, relative: str, report: ScanReport) -> list[Entry]:
     """Extract every localizable string from one Swift source file."""
     try:
@@ -658,9 +772,9 @@ def extract_from_swift(path: Path, relative: str, report: ScanReport) -> list[En
             continue
 
         if name in SWIFTUI_FIRST_ARG_VIEWS or name in FUNCTIONAL_MODIFIERS:
-            entry = _handle_positional(tokens, open_index, close_index, name, relative, report)
-            if entry is not None:
-                entries.append(entry)
+            entries.extend(
+                _handle_positional(tokens, open_index, close_index, name, relative, report)
+            )
             continue
 
         if name in LABELLED_ARG_CALLS:
@@ -756,38 +870,58 @@ def _handle_positional(
     name: str,
     relative: str,
     report: ScanReport,
-) -> Entry | None:
+) -> list[Entry]:
     """Handle calls whose first positional argument is a LocalizedStringKey."""
     first: Token | None = tokens[open_index + 1] if open_index + 1 < len(tokens) else None
-    if first is None or first.kind != "string":
-        return None  # e.g. Text(app.name) or Button(action: ...) - not a literal
+    if first is not None and first.kind == "string" and first.value:
+        if has_interpolation(first.value):
+            report.skipped_interpolated.append(
+                {
+                    "origin": relative,
+                    "line": first.line,
+                    "preview": first.value[:80],
+                    "reason": f"{name} literal contains interpolation",
+                }
+            )
+            return []
+        if name in FUNCTIONAL_MODIFIERS:
+            # Require `.navigationTitle(...)` form (a preceding dot).
+            preceding: Token | None = tokens[open_index - 2] if open_index >= 2 else None
+            if preceding is None or preceding.kind != "op" or preceding.value != ".":
+                return []
+        return [Entry(key=first.value, comment=f"SwiftUI {name}", kind="swiftui",
+                      origin=relative, line=first.line)]
 
-    if has_interpolation(first.value):
-        report.skipped_interpolated.append(
-            {
-                "origin": relative,
-                "line": first.line,
-                "preview": first.value[:80],
-                "reason": f"{name} literal contains interpolation",
-            }
+    # Fallback: `Text(cond ? "A" : "B")` - the ternary infers LocalizedStringKey
+    # from the parameter type, so every literal branch is a real key. The region
+    # is trimmed to the first argument so sibling labels (`systemImage:`) and
+    # `??` / optional-chaining expressions never leak in.
+    region_start: int = open_index + 1
+    region_end: int = argument_region_end(tokens, region_start, close_index)
+    entries: list[Entry] = []
+    for literal_value, literal_index in ternary_branch_literals(
+        tokens, region_start, region_end
+    ):
+        if has_interpolation(literal_value):
+            report.skipped_interpolated.append(
+                {
+                    "origin": relative,
+                    "line": tokens[literal_index].line,
+                    "preview": literal_value[:80],
+                    "reason": f"{name} literal contains interpolation",
+                }
+            )
+            continue
+        entries.append(
+            Entry(
+                key=literal_value,
+                comment=f"SwiftUI {name} ternary",
+                kind="swiftui",
+                origin=relative,
+                line=tokens[literal_index].line,
+            )
         )
-        return None
-
-    if first.value == "":
-        return None
-
-    if name in FUNCTIONAL_MODIFIERS:
-        # Require `.navigationTitle(...)` form (a preceding dot).
-        preceding: Token | None = tokens[open_index - 2] if open_index >= 2 else None
-        if preceding is None or preceding.kind != "op" or preceding.value != ".":
-            return None
-
-    if name == "Section" and open_index + 2 < len(tokens):
-        # `Section("Title")` is localized; `Section { ... }` never yields a literal.
-        pass
-
-    return Entry(key=first.value, comment=f"SwiftUI {name}", kind="swiftui",
-                 origin=relative, line=first.line)
+    return entries  # e.g. Text(app.name) or Button(action: ...) - not a literal
 
 
 def _handle_typed_binding(
@@ -867,6 +1001,39 @@ def _handle_localizable_func(
             tokens, open_index, close_index, label
         )
         if found is None or found[0] == "":
+            # Fallback: a ternary value (`cond ? "A" : "B"`) is not a plain
+            # literal, but it still infers LocalizedStringKey from the
+            # parameter type, so every literal branch is a real key.
+            label_index: int | None = find_label_index(
+                tokens, open_index, close_index, label
+            )
+            if label_index is not None:
+                region_start: int = label_index + 2
+                region_end: int = argument_region_end(
+                    tokens, region_start, close_index
+                )
+                for literal_value, literal_index in ternary_branch_literals(
+                    tokens, region_start, region_end
+                ):
+                    if has_interpolation(literal_value):
+                        report.skipped_interpolated.append(
+                            {
+                                "origin": relative,
+                                "line": tokens[literal_index].line,
+                                "preview": f"{name}({label}:)",
+                                "reason": "argument contains string interpolation",
+                            }
+                        )
+                        continue
+                    entries.append(
+                        Entry(
+                            key=literal_value,
+                            comment=f"SwiftUI {name}({label}) ternary",
+                            kind="swiftui",
+                            origin=relative,
+                            line=tokens[literal_index].line,
+                        )
+                    )
             continue
         value: str
         literal_index: int

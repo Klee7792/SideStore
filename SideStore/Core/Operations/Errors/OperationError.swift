@@ -123,7 +123,61 @@ public enum OperationError: LocalizedError, CustomNSError, Sendable, Equatable {
     }
 
     public var failureReason: String? {
-        return NSLocalizedString(self.rawDescription, comment: "")
+        // Cases with interpolated values must localize a *template* and then
+        // format it. Localizing the fully interpolated string instead would
+        // produce a dynamic key that never matches the translation table.
+        switch self {
+        case .cacheClearError(let errors):
+            return String(format: NSLocalizedString("An error occurred while clearing the cache: %1$@", comment: ""), errors.joined(separator: "\n"))
+        case .certificateExpired(let appName):
+            return String(format: NSLocalizedString("The signing certificate used to install “%1$@” has expired. Please re-sign or reinstall the app.", comment: ""), appName)
+        case .certificateRevoked(let appName):
+            return String(format: NSLocalizedString("The signing certificate used to install “%1$@” was revoked on the Apple Developer portal. Please re-sign or reinstall the app.", comment: ""), appName)
+        case .customCertificateExpired(_, let activeTeam):
+            return String(format: NSLocalizedString("Your active custom/third-party signing certificate (Team: %1$@) has expired.\n\nIf you did not intend to use a custom certificate, please reset it in Settings -> Advanced -> Certificates.", comment: ""), activeTeam)
+        case .customCertificateRevoked(_, let activeTeam):
+            return String(format: NSLocalizedString("Your active custom/third-party signing certificate (Team: %1$@) was revoked on the Developer Portal.\n\nIf you did not intend to use a custom certificate, please reset it in Settings -> Advanced -> Certificates.", comment: ""), activeTeam)
+        case .invalidApp(let reason):
+            return String(format: NSLocalizedString("The app is in an invalid format: %1$@", comment: ""), reason)
+        case .invalidPairingFile(let reason):
+            return String(format: NSLocalizedString("The current pairing file is invalid. Reason: %1$@\n\nPlease make sure to input a valid pairing file! If the issue persists, replace your pairing with iloader or idevice_pair.", comment: ""), reason)
+        case .invalidParameters(let msg):
+            return String(format: NSLocalizedString("Invalid parameters: \n%1$@", comment: ""), msg)
+        case .invalidResponse(let reason):
+            return String(format: NSLocalizedString("Invalid server response: %1$@", comment: ""), reason)
+        case .invalidVPN(let reason):
+            return String(format: NSLocalizedString("VPN Connection Error:\n%1$@\n\nPlease make sure LocalDevVPN is connected and running properly.", comment: ""), reason)
+        case .minimuxerNotStarted(let reason):
+            return String(format: NSLocalizedString("Minimuxer has not been started yet: %1$@\n\nPlease complete pairing or start minimuxer before performing operations.", comment: ""), reason)
+        case .missingAppBundle(let reason):
+            return String(format: NSLocalizedString("The app bundle could not be found: %1$@", comment: ""), reason)
+        case .missingAppGroup(let name):
+            return String(format: NSLocalizedString("SideStore's shared app group “%1$@” could not be accessed.", comment: ""), name)
+        case .missingInfoPlist(let reason):
+            return String(format: NSLocalizedString("The app's Info.plist could not be found: %1$@", comment: ""), reason)
+        case .missingProvisioningProfile(let reason):
+            return String(format: NSLocalizedString("A provisioning profile for the app could not be found: %1$@", comment: ""), reason)
+        case .missingUpdate(let appName):
+            return String(format: NSLocalizedString("No supported update could be found for “%1$@”.", comment: ""), appName)
+        case .noConnection(let reason):
+            return String(format: NSLocalizedString("Network Connection Error:\n%1$@\n\nPlease connect to Wi-Fi before attempting further operations.", comment: ""), reason)
+        case .noDevice(let reason):
+            return String(format: NSLocalizedString("SideStore is unable to reach the device endpoint:\n%1$@\n\nPlease check your Connection Configuration in Settings.", comment: ""), reason)
+        case .noVPN(let reason):
+            return String(format: NSLocalizedString("VPN Connection Error:\n%1$@\n\nPlease make sure LocalDevVPN is connected and running properly.", comment: ""), reason)
+        case .openAppFailed(let name):
+            return String(format: NSLocalizedString("SideStore was denied permission to launch %1$@.", comment: ""), name)
+        case .pairingNotComplete(let reason):
+            return String(format: NSLocalizedString("Pairing Required: %1$@\n\nWithout a valid pairing file, SideStore operations cannot connect to your device. Please pair your device or import a valid pairing file.", comment: ""), reason)
+        case .pledgeInactive(let appName):
+            return String(format: NSLocalizedString("Your pledge is no longer active. Please renew it to continue using %1$@ normally.", comment: ""), appName)
+        case .SideJITIssue(let error):
+            return String(format: NSLocalizedString("An error occurred while using SideJIT: %1$@", comment: ""), error)
+        case .unknownUDID(let reason):
+            return String(format: NSLocalizedString("SideStore could not determine this device's UDID: %1$@\n\nPlease replace your pairing using iloader or idevice_pair.", comment: ""), reason)
+        default:
+            return NSLocalizedString(self.rawDescription, comment: "")
+        }
     }
 
     public var recoverySuggestion: String? {

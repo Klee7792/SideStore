@@ -107,7 +107,7 @@ struct CreateManualProfileView: View {
 
                 if isManualConfiguration {
                     Section(header: HStack {
-                        Text("Certificates (\(selectedCertificateIDs.count)/\(viewModel.certificates.count))")
+                        Text(verbatim: String(format: NSLocalizedString("Certificates (%1$lld/%2$lld)", comment: ""), selectedCertificateIDs.count, viewModel.certificates.count))
                         Spacer()
                         if !viewModel.certificates.isEmpty {
                             SwiftUI.Button(selectedCertificateIDs.count == viewModel.certificates.count ? "Deselect All" : "Select All") {
@@ -147,12 +147,12 @@ struct CreateManualProfileView: View {
                                             Text(cert.commonName ?? cert.name)
                                                 .font(.subheadline)
                                                 .foregroundColor(.primary)
-                                            Text("Serial: \(cert.serialNumber)")
+                                            Text(verbatim: String(format: NSLocalizedString("Serial: %@", comment: ""), cert.serialNumber))
                                                 .font(.caption2)
                                                 .foregroundColor(.secondary)
                                             let hasKey = ProfileManager.shared.hasPrivateKey(for: cert)
                                             HStack(spacing: 4) {
-                                                Text("Type: \(hasKey ? "public + private" : "public only")")
+                                                Text(verbatim: String(format: NSLocalizedString("Type: %@", comment: ""), hasKey ? NSLocalizedString("public + private", comment: "") : NSLocalizedString("public only", comment: "")))
                                                     .font(.caption2)
                                                     .foregroundColor(hasKey ? .green : .secondary)
                                                 if hasKey {
@@ -176,7 +176,7 @@ struct CreateManualProfileView: View {
 
                     if selectedProfileType.acceptedDeviceTypes != .none {
                         Section(header: HStack {
-                            Text("Devices (\(selectedDeviceIDs.count)/\(filteredDevices.count))")
+                            Text(verbatim: String(format: NSLocalizedString("Devices (%1$lld/%2$lld)", comment: ""), selectedDeviceIDs.count, filteredDevices.count))
                             Spacer()
                             if !filteredDevices.isEmpty {
                                 SwiftUI.Button(selectedDeviceIDs.count == filteredDevices.count ? "Deselect All" : "Select All") {
@@ -197,9 +197,9 @@ struct CreateManualProfileView: View {
                                         Spacer()
                                     }
                                 } else {
-                                    Text("No registered \(selectedProfileType.displayName) devices found on this team.")
-                                        .foregroundColor(.secondary)
-                                        .font(.subheadline)
+                                Text(verbatim: String(format: NSLocalizedString("No registered %@ devices found on this team.", comment: ""), selectedProfileType.displayName))
+                                    .foregroundColor(.secondary)
+                                    .font(.subheadline)
                                 }
                             } else {
                                 ForEach(filteredDevices, id: \.identifier) { device in

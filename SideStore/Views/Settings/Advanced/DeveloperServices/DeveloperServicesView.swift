@@ -30,7 +30,7 @@ struct DeveloperServicesView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(team.name)
                                     .font(.headline)
-                                Text("Team ID: \(team.identifier)")
+                                Text(verbatim: String(format: NSLocalizedString("Team ID: %@", comment: ""), team.identifier))
                                     .font(.subheadline)
                                     .foregroundColor(.secondary)
                             }
@@ -175,7 +175,7 @@ struct DeveloperServicesView: View {
         .alert(isPresented: $viewModel.showErrorAlert) {
             Alert(
                 title: Text("Developer Portal Error"),
-                message: Text(viewModel.errorMessage ?? "An unknown error occurred."),
+                message: Text(verbatim: viewModel.errorMessage ?? NSLocalizedString("An unknown error occurred.", comment: "")),
                 dismissButton: .default(Text("OK"))
             )
         }
@@ -202,7 +202,7 @@ struct DeveloperServicesToastView: View {
         VStack {
             Spacer()
             if isShowing {
-                Text(message)
+                Text(verbatim: message)
                     .font(.subheadline)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
