@@ -70,17 +70,17 @@ struct ProfileRowItemView: View {
 
                 Spacer()
 
-                Text("Expires: \(expirationString)")
+                Text(verbatim: String(format: NSLocalizedString("Expires: %@", comment: ""), expirationString))
                     .font(.caption2)
                     .foregroundColor(isExpired ? .red : .secondary)
             }
-
+            
             if let cert = matchingCert {
                 HStack(spacing: 4) {
                     Image(systemName: "key.fill")
                         .font(.system(size: 9))
                         .foregroundColor(.secondary)
-                    Text("Cert: \(cert.name)")
+                    Text(verbatim: String(format: NSLocalizedString("Cert: %@", comment: ""), cert.name))
                         .font(.system(size: 10))
                         .foregroundColor(.secondary)
                         .lineLimit(1)

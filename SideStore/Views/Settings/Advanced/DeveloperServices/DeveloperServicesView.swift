@@ -30,7 +30,7 @@ struct DeveloperServicesView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(team.name)
                                     .font(.headline)
-                                Text("Team ID: \(team.identifier)")
+                                Text(verbatim: String(format: NSLocalizedString("Team ID: %@", comment: ""), team.identifier))
                                     .font(.subheadline)
                                     .foregroundColor(.secondary)
                             }
@@ -60,7 +60,7 @@ struct DeveloperServicesView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("App IDs")
                                     .font(.body)
-                                Text("\(viewModel.appIDs.count) registered")
+                                Text(verbatim: String(format: NSLocalizedString("%lld registered", comment: ""), viewModel.appIDs.count))
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                             }
@@ -78,7 +78,7 @@ struct DeveloperServicesView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Provisioning Profiles")
                                     .font(.body)
-                                Text("\(viewModel.profiles.count) active on portal")
+                                Text(verbatim: String(format: NSLocalizedString("%lld active on portal", comment: ""), viewModel.profiles.count))
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                             }
@@ -96,7 +96,7 @@ struct DeveloperServicesView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Certificates")
                                     .font(.body)
-                                Text("\(viewModel.certificates.count) registered on portal")
+                                Text(verbatim: String(format: NSLocalizedString("%lld registered on portal", comment: ""), viewModel.certificates.count))
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                             }
@@ -114,7 +114,7 @@ struct DeveloperServicesView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("App Groups")
                                     .font(.body)
-                                Text("\(viewModel.appGroups.count) configured")
+                                Text(verbatim: String(format: NSLocalizedString("%lld configured", comment: ""), viewModel.appGroups.count))
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                             }
@@ -132,7 +132,7 @@ struct DeveloperServicesView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Registered Devices")
                                     .font(.body)
-                                Text("\(viewModel.devices.count) devices")
+                                Text(verbatim: String(format: NSLocalizedString("%lld devices", comment: ""), viewModel.devices.count))
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                             }
@@ -175,7 +175,7 @@ struct DeveloperServicesView: View {
         .alert(isPresented: $viewModel.showErrorAlert) {
             Alert(
                 title: Text("Developer Portal Error"),
-                message: Text(viewModel.errorMessage ?? "An unknown error occurred."),
+                message: Text(verbatim: viewModel.errorMessage ?? NSLocalizedString("An unknown error occurred.", comment: "")),
                 dismissButton: .default(Text("OK"))
             )
         }
@@ -202,7 +202,7 @@ struct DeveloperServicesToastView: View {
         VStack {
             Spacer()
             if isShowing {
-                Text(message)
+                Text(verbatim: message)
                     .font(.subheadline)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)

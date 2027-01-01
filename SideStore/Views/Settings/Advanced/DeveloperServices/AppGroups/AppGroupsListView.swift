@@ -38,7 +38,7 @@ struct AppGroupsListView: View {
 
     var body: some View {
         List {
-            Section(header: Text("App Groups (\(viewModel.appGroups.count))"), footer: Text("App Groups enable data sharing across multiple apps and extensions within the same developer team. Tap a group to edit its name or delete it.")) {
+            Section(header: Text(verbatim: String(format: NSLocalizedString("App Groups (%lld)", comment: ""), viewModel.appGroups.count)), footer: Text("App Groups enable data sharing across multiple apps and extensions within the same developer team. Tap a group to edit its name or delete it.")) {
                 if filteredGroups.isEmpty {
                     if viewModel.isLoading {
                         HStack {
@@ -48,9 +48,15 @@ struct AppGroupsListView: View {
                         }
                         .padding(.vertical, 8)
                     } else {
-                        Text(searchText.isEmpty ? "No App Groups found on Developer Portal." : "No matching App Groups found.")
-                            .foregroundColor(.secondary)
-                            .font(.subheadline)
+                        if searchText.isEmpty {
+                            Text("No App Groups found on Developer Portal.")
+                                .foregroundColor(.secondary)
+                                .font(.subheadline)
+                        } else {
+                            Text("No matching App Groups found.")
+                                .foregroundColor(.secondary)
+                                .font(.subheadline)
+                        }
                     }
                 } else {
                     ForEach(filteredGroups, id: \.identifier) { group in
@@ -60,9 +66,15 @@ struct AppGroupsListView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack {
-                                    Text(group.name.isEmpty ? "App Group" : group.name)
-                                        .font(.headline)
-                                        .foregroundColor(.primary)
+                                    if group.name.isEmpty {
+                                        Text("App Group")
+                                            .font(.headline)
+                                            .foregroundColor(.primary)
+                                    } else {
+                                        Text(group.name)
+                                            .font(.headline)
+                                            .foregroundColor(.primary)
+                                    }
                                     Spacer()
                                     Image(systemName: "chevron.right")
                                         .font(.caption)
@@ -72,7 +84,7 @@ struct AppGroupsListView: View {
                                     .font(.subheadline)
                                     .foregroundColor(.secondary)
                                 HStack {
-                                    Text("Group ID: \(group.identifier)")
+                                    Text(verbatim: String(format: NSLocalizedString("Group ID: %@", comment: ""), group.identifier))
                                         .font(.caption)
                                         .foregroundColor(.secondary)
                                     Spacer()
@@ -225,7 +237,7 @@ struct AppGroupsListView: View {
                 .alert(isPresented: $showSheetDeleteConfirmation) {
                     Alert(
                         title: Text("Delete App Group?"),
-                        message: Text("Are you sure you want to delete '\(group.name)' (\(group.groupIdentifier)) from Apple Developer Portal?"),
+                        message: Text(verbatim: String(format: NSLocalizedString("Are you sure you want to delete '%1$@' (%2$@) from Apple Developer Portal?", comment: ""), group.name, group.groupIdentifier)),
                         primaryButton: .destructive(Text("Delete")) {
                             Task {
                                 let success = await viewModel.deleteAppGroup(group, presentingViewController: presentingViewController)
@@ -242,7 +254,7 @@ struct AppGroupsListView: View {
         .alert(isPresented: $showDeleteConfirmation) {
             Alert(
                 title: Text("Delete App Group?"),
-                message: Text("Are you sure you want to delete '\(groupToDelete?.name ?? "this App Group")' (\(groupToDelete?.groupIdentifier ?? "")) from Apple Developer Portal?"),
+                message: Text(verbatim: String(format: NSLocalizedString("Are you sure you want to delete '%1$@' (%2$@) from Apple Developer Portal?", comment: ""), groupToDelete?.name ?? NSLocalizedString("this App Group", comment: ""), groupToDelete?.groupIdentifier ?? "")),
                 primaryButton: .destructive(Text("Delete")) {
                     if let target = groupToDelete {
                         Task {

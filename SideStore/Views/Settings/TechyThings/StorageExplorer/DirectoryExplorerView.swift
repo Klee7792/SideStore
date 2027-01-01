@@ -24,22 +24,22 @@ public struct DirectoryExplorerView: View {
     private var folderSummaryString: String {
         let items = viewModel.filteredAndSortedItems
         if items.isEmpty {
-            return "0 items (Zero KB)"
+            return NSLocalizedString("0 items (Zero KB)", comment: "")
         }
         let folders = items.filter { $0.isDirectory }
         let files = items.filter { !$0.isDirectory }
         let sizeStr = ByteCountFormatter.string(fromByteCount: viewModel.currentFolderSize, countStyle: .file)
         
         if !folders.isEmpty && !files.isEmpty {
-            let folderLabel = folders.count == 1 ? "1 Folder" : "\(folders.count) Folders"
-            let fileLabel = files.count == 1 ? "1 File" : "\(files.count) Files"
-            return "\(folderLabel), \(fileLabel) (\(sizeStr))"
+            let folderLabel = folders.count == 1 ? NSLocalizedString("1 Folder", comment: "") : String(format: NSLocalizedString("%lld Folders", comment: ""), folders.count)
+            let fileLabel = files.count == 1 ? NSLocalizedString("1 File", comment: "") : String(format: NSLocalizedString("%lld Files", comment: ""), files.count)
+            return String(format: NSLocalizedString("%@, %@ (%@)", comment: ""), folderLabel, fileLabel, sizeStr)
         } else if !folders.isEmpty {
-            let folderLabel = folders.count == 1 ? "1 Folder" : "\(folders.count) Folders"
-            return "\(folderLabel) (\(sizeStr))"
+            let folderLabel = folders.count == 1 ? NSLocalizedString("1 Folder", comment: "") : String(format: NSLocalizedString("%lld Folders", comment: ""), folders.count)
+            return String(format: NSLocalizedString("%@ (%@)", comment: ""), folderLabel, sizeStr)
         } else {
-            let fileLabel = files.count == 1 ? "1 File" : "\(files.count) Files"
-            return "\(fileLabel) (\(sizeStr))"
+            let fileLabel = files.count == 1 ? NSLocalizedString("1 File", comment: "") : String(format: NSLocalizedString("%lld Files", comment: ""), files.count)
+            return String(format: NSLocalizedString("%@ (%@)", comment: ""), fileLabel, sizeStr)
         }
     }
     
@@ -142,7 +142,7 @@ public struct DirectoryExplorerView: View {
         switch alertType {
         case .confirmSingleDelete(let item):
             return Alert(
-                title: Text("Delete “\(item.name)”?"),
+                title: Text(verbatim: String(format: NSLocalizedString("Delete “%1$@”?", comment: ""), item.name)),
                 message: Text("This item will be permanently removed."),
                 primaryButton: .destructive(Text("Delete")) {
                     vm.delete(item: item)
@@ -152,8 +152,8 @@ public struct DirectoryExplorerView: View {
         case .confirmBulkDelete:
             let count = vm.selectedURLs.count
             return Alert(
-                title: Text("Delete \(count) Selected Items?"),
-                message: Text("Are you sure you want to permanently delete these \(count) items?"),
+                title: Text(verbatim: String(format: NSLocalizedString("Delete %1$lld Selected Items?", comment: ""), count)),
+                message: Text(verbatim: String(format: NSLocalizedString("Are you sure you want to permanently delete these %1$lld items?", comment: ""), count)),
                 primaryButton: .destructive(Text("Delete All")) {
                     vm.bulkDeleteSelected()
                 },
@@ -161,7 +161,7 @@ public struct DirectoryExplorerView: View {
             )
         case .rename(let item):
             return Alert(
-                title: Text("Rename “\(item.name)”"),
+                title: Text(verbatim: String(format: NSLocalizedString("Rename “%1$@”", comment: ""), item.name)),
                 message: Text("Enter a new name for this item:"),
                 primaryButton: .default(Text("Rename")) {
                     vm.rename(item: item, to: vm.renameInput)
@@ -171,9 +171,15 @@ public struct DirectoryExplorerView: View {
         case .bulkRename:
             let count = vm.selectedURLs.count
             let input = vm.renameInput
+            let title: Text = count == 1
+                ? Text("Rename Item")
+                : Text(verbatim: String(format: NSLocalizedString("Bulk Rename %1$lld Items", comment: ""), count))
+            let message: Text = count == 1
+                ? Text("Enter a new name:")
+                : Text("Enter a base name (items will be renamed Name_1, Name_2...):")
             return Alert(
-                title: Text(count == 1 ? "Rename Item" : "Bulk Rename \(count) Items"),
-                message: Text(count == 1 ? "Enter a new name:" : "Enter a base name (items will be renamed Name_1, Name_2...):"),
+                title: title,
+                message: message,
                 primaryButton: .default(Text("Rename")) {
                     vm.bulkRenameSelected(to: input)
                 },
@@ -182,7 +188,7 @@ public struct DirectoryExplorerView: View {
         case .pasteConflict(let conflict):
             return Alert(
                 title: Text("File Already Exists"),
-                message: Text("An item named “\(conflict.existingName)” already exists in this folder. Enter a new name to copy:"),
+                message: Text(verbatim: String(format: NSLocalizedString("An item named “%1$@” already exists in this folder. Enter a new name to copy:", comment: ""), conflict.existingName)),
                 primaryButton: .default(Text("Copy as New Name")) {
                     vm.resolveConflictWithNewName()
                 },
@@ -419,7 +425,7 @@ private struct BottomInformationBarView: View {
     @State private var freeDiskSpaceString: String = ""
     @State private var isSelectionMode: Bool = false
     @State private var hasCopiedItems: Bool = false
-    @State private var pasteLabelText: String = "Paste"
+    @State private var pasteLabelText: String = NSLocalizedString("Paste", comment: "")
     
     var body: some View {
         HStack {
@@ -427,7 +433,7 @@ private struct BottomInformationBarView: View {
                 Text(folderSummaryString)
                     .font(.caption)
                     .foregroundColor(.primary)
-                Text("Available Space: \(freeDiskSpaceString)")
+                Text(verbatim: String(format: NSLocalizedString("Available Space: %@", comment: ""), freeDiskSpaceString))
                     .font(.caption2)
                     .foregroundColor(.secondary)
             }
@@ -619,7 +625,7 @@ private struct EmptyAreaContextMenuView: View {
     let clipboard: StorageExplorerClipboard
     
     @State private var hasCopiedItems: Bool = false
-    @State private var pasteLabelText: String = "Paste"
+    @State private var pasteLabelText: String = NSLocalizedString("Paste", comment: "")
     
     var body: some View {
         if hasCopiedItems {
@@ -666,7 +672,7 @@ private struct ItemRow: View {
                 
                 HStack(spacing: 6) {
                     if item.isDirectory {
-                        Text("\(item.itemCount) items")
+                        Text(verbatim: String(format: NSLocalizedString("%lld items", comment: ""), item.itemCount))
                         Text("•")
                         Text(item.formattedSize)
                     } else {

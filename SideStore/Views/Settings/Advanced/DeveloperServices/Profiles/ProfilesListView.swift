@@ -33,7 +33,7 @@ struct ProfilesListView: View {
 
     var body: some View {
         List {
-            Section(header: Text("Provisioning Profiles (\(viewModel.profiles.count))"), footer: Text("Deleting profiles on the developer portal allows Apple to issue fresh profiles with updated certificates and unflagged UUIDs.")) {
+            Section(header: Text(verbatim: String(format: NSLocalizedString("Provisioning Profiles (%lld)", comment: ""), viewModel.profiles.count)), footer: Text("Deleting profiles on the developer portal allows Apple to issue fresh profiles with updated certificates and unflagged UUIDs.")) {
                 if filteredProfiles.isEmpty {
                     if viewModel.isLoading {
                         HStack {
@@ -43,9 +43,15 @@ struct ProfilesListView: View {
                         }
                         .padding(.vertical, 8)
                     } else {
-                        Text(searchText.isEmpty ? "No Provisioning Profiles found on Developer Portal." : "No matching Provisioning Profiles found.")
-                            .foregroundColor(.secondary)
-                            .font(.subheadline)
+                        if searchText.isEmpty {
+                            Text("No Provisioning Profiles found on Developer Portal.")
+                                .foregroundColor(.secondary)
+                                .font(.subheadline)
+                        } else {
+                            Text("No matching Provisioning Profiles found.")
+                                .foregroundColor(.secondary)
+                                .font(.subheadline)
+                        }
                     }
                 } else {
                     ForEach(filteredProfiles, id: \.uuid) { profile in
@@ -115,7 +121,7 @@ struct ProfilesListView: View {
         .alert(isPresented: $showDeleteConfirmation) {
             Alert(
                 title: Text("Delete Provisioning Profile?"),
-                message: Text("Are you sure you want to delete '\(profileToDelete?.name ?? "this profile")' from the Apple Developer Portal?"),
+                message: Text(verbatim: String(format: NSLocalizedString("Are you sure you want to delete '%1$@' from the Apple Developer Portal?", comment: ""), profileToDelete?.name ?? NSLocalizedString("this profile", comment: ""))),
                 primaryButton: .destructive(Text("Delete")) {
                     if let target = profileToDelete {
                         Task {
@@ -127,14 +133,16 @@ struct ProfilesListView: View {
             )
         }
         .alert("Purge All Profiles?", isPresented: $showPurgeAllConfirmation) {
-            SwiftUI.Button("Delete All (\(viewModel.profiles.count))", role: .destructive) {
+            SwiftUI.Button(role: .destructive) {
                 Task {
                     _ = await viewModel.deleteAllProfiles(presentingViewController: presentingViewController)
                 }
+            } label: {
+                Text(verbatim: String(format: NSLocalizedString("Delete All (%lld)", comment: ""), viewModel.profiles.count))
             }
             SwiftUI.Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This will permanently delete all \(viewModel.profiles.count) provisioning profile(s) for team '\(viewModel.team?.name ?? "")' on Apple's developer portal. SideStore will automatically generate fresh profiles on next app install or refresh.")
+            Text(verbatim: String(format: NSLocalizedString("This will permanently delete all %1$lld provisioning profile(s) for team '%2$@' on Apple's developer portal. SideStore will automatically generate fresh profiles on next app install or refresh.", comment: ""), viewModel.profiles.count, viewModel.team?.name ?? ""))
         }
         .developerServicesToast(viewModel: viewModel)
     }
@@ -171,7 +179,7 @@ private struct ProfileRow: View {
                         .foregroundColor(.red)
                         .cornerRadius(6)
                 }
-                Text("Expires: \(formatDate(profile.dateExpire))")
+                Text(verbatim: String(format: NSLocalizedString("Expires: %@", comment: ""), formatDate(profile.dateExpire)))
                     .font(.caption)
                     .foregroundColor(isExpired ? .red : .secondary)
             }

@@ -52,7 +52,7 @@ struct DevicesListView: View {
 
     var body: some View {
         List {
-            Section(header: Text("Registered Devices (\(viewModel.devices.count))"), footer: Text("Devices registered on your developer team can run development-signed apps. Tap any device to edit its name, disable, or delete it.")) {
+            Section(header: Text(verbatim: String(format: NSLocalizedString("Registered Devices (%lld)", comment: ""), viewModel.devices.count)), footer: Text("Devices registered on your developer team can run development-signed apps. Tap any device to edit its name, disable, or delete it.")) {
                 if filteredDevices.isEmpty {
                     if viewModel.isLoading {
                         HStack {
@@ -62,9 +62,15 @@ struct DevicesListView: View {
                         }
                         .padding(.vertical, 8)
                     } else {
-                        Text(searchText.isEmpty ? "No devices registered on Developer Portal." : "No matching devices found.")
-                            .foregroundColor(.secondary)
-                            .font(.subheadline)
+                        if searchText.isEmpty {
+                            Text("No devices registered on Developer Portal.")
+                                .foregroundColor(.secondary)
+                                .font(.subheadline)
+                        } else {
+                            Text("No matching devices found.")
+                                .foregroundColor(.secondary)
+                                .font(.subheadline)
+                        }
                     }
                 } else {
                     ForEach(filteredDevices, id: \.self) { device in
@@ -74,9 +80,15 @@ struct DevicesListView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack {
-                                    Text(device.name.isEmpty ? "Device" : device.name)
-                                        .font(.headline)
-                                        .foregroundColor(.primary)
+                                    if device.name.isEmpty {
+                                        Text("Device")
+                                            .font(.headline)
+                                            .foregroundColor(.primary)
+                                    } else {
+                                        Text(device.name)
+                                            .font(.headline)
+                                            .foregroundColor(.primary)
+                                    }
                                     Spacer()
                                     if device.status == "d" {
                                         Text("Disabled")
@@ -242,9 +254,9 @@ struct DevicesListView: View {
                                         selectedDeviceType = .iphone
                                     }
                                     #endif
-                                    viewModel.showToastMessage("Fetched Device UDID: \(foundUDID.prefix(8))...")
+                                    viewModel.showToastMessage(String(format: NSLocalizedString("Fetched Device UDID: %1$@...", comment: ""), String(foundUDID.prefix(8))))
                                 } else {
-                                    viewModel.showToastMessage("Current Device UDID not available")
+                                    viewModel.showToastMessage(NSLocalizedString("Current Device UDID not available", comment: ""))
                                 }
                             }
                         } label: {
@@ -299,7 +311,7 @@ struct DevicesListView: View {
 
                     Section(header: Text("Device Details")) {
                         InfoRow(label: "Type", value: device.type.displayName)
-                        InfoRow(label: "Status", value: device.status == "d" ? "Disabled" : "Active", valueColor: device.status == "d" ? .red : .green)
+                        InfoRow(label: "Status", value: device.status == "d" ? NSLocalizedString("Disabled", comment: "") : NSLocalizedString("Active", comment: ""), valueColor: device.status == "d" ? .red : .green)
                         if let devID = device.deviceID, !devID.isEmpty {
                             InfoRow(label: "Portal ID", value: devID)
                         }
@@ -356,7 +368,7 @@ struct DevicesListView: View {
                 .alert(isPresented: $showSheetDisableAlert) {
                     Alert(
                         title: Text("Disable Device?"),
-                        message: Text("Are you sure you want to disable '\(device.name)' on the Apple Developer Portal? Disabled devices will not be included in newly generated provisioning profiles."),
+                        message: Text(verbatim: String(format: NSLocalizedString("Are you sure you want to disable '%1$@' on the Apple Developer Portal? Disabled devices will not be included in newly generated provisioning profiles.", comment: ""), device.name)),
                         primaryButton: .default(Text("Disable")) {
                             Task {
                                 let success = await viewModel.disableDevice(device, presentingViewController: presentingViewController)
@@ -371,7 +383,7 @@ struct DevicesListView: View {
                 .alert(isPresented: $showSheetDeleteAlert) {
                     Alert(
                         title: Text("Delete Device?"),
-                        message: Text("Are you sure you want to delete '\(device.name)' (\(device.identifier)) from the Apple Developer Portal?"),
+                        message: Text(verbatim: String(format: NSLocalizedString("Are you sure you want to delete '%1$@' (%2$@) from the Apple Developer Portal?", comment: ""), device.name, device.identifier)),
                         primaryButton: .destructive(Text("Delete")) {
                             Task {
                                 let success = await viewModel.deleteDevice(device, presentingViewController: presentingViewController)
@@ -390,7 +402,7 @@ struct DevicesListView: View {
             case .disable(let device):
                 return Alert(
                     title: Text("Disable Device?"),
-                    message: Text("Are you sure you want to disable '\(device.name)' on the Apple Developer Portal? Disabled devices will not be included in newly generated provisioning profiles."),
+                    message: Text(verbatim: String(format: NSLocalizedString("Are you sure you want to disable '%1$@' on the Apple Developer Portal? Disabled devices will not be included in newly generated provisioning profiles.", comment: ""), device.name)),
                     primaryButton: .default(Text("Disable")) {
                         Task {
                             _ = await viewModel.disableDevice(device, presentingViewController: presentingViewController)
@@ -401,7 +413,7 @@ struct DevicesListView: View {
             case .delete(let device):
                 return Alert(
                     title: Text("Delete Device?"),
-                    message: Text("Are you sure you want to delete '\(device.name)' (\(device.identifier)) from the Apple Developer Portal?"),
+                    message: Text(verbatim: String(format: NSLocalizedString("Are you sure you want to delete '%1$@' (%2$@) from the Apple Developer Portal?", comment: ""), device.name, device.identifier)),
                     primaryButton: .destructive(Text("Delete")) {
                         Task {
                             _ = await viewModel.deleteDevice(device, presentingViewController: presentingViewController)
