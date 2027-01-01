@@ -614,6 +614,9 @@
 /* No comment provided by engineer. */
 "At least one app" = "至少一个应用";
 
+/* No comment provided by engineer. */
+"Attempt %d. This can take a few minutes." = "第 %d 次尝试。这可能需要几分钟。";
+
 /* SwiftUI headerFieldRow(title) */
 "Auth App" = "认证应用";
 
@@ -2606,6 +2609,9 @@
 /* SwiftUI Text */
 "Name: " = "名称：";
 
+/* SwiftUI Text */
+"Needs a relaunch. On: the sidebar rows can be dragged to reorder, but the tab bar shows a single SideStore group. Off: all tabs show in the tab bar." = "需要重新启动才能生效。开启时：可拖动侧边栏中的条目排序，但标签栏只显示一个 SideStore 分组；关闭时：所有标签都显示在标签栏中。";
+
 /* No comment provided by engineer. */
 "Network Connection Error:\n%1$@\n\nPlease connect to Wi-Fi before attempting further operations." = "网络连接错误：\n%1$@\n\n请先连接 Wi-Fi 再尝试操作。";
 
@@ -3758,6 +3764,9 @@
 /* SwiftUI Label */
 "Share Profile" = "共享描述文件";
 
+/* SwiftUI toggleRow(title) */
+"Share Tab Order With Tab Bar" = "与标签栏共享排序";
+
 /* SwiftUI Button */
 "Show Failed" = "显示失败项";
 
@@ -3766,6 +3775,15 @@
 
 /* SwiftUI toggleRow(title) */
 "Show WireGuard Settings" = "显示 WireGuard 设置";
+
+/* SwiftUI Text */
+"SIDEBAR" = "侧边栏";
+
+/* SwiftUI toggleRow(title) */
+"Sidebar Tab Group (drag to reorder)" = "侧边栏标签组（拖动以排序）";
+
+/* UIAlertController title */
+"Sidebar tab group disabled" = "侧边栏标签组已禁用";
 
 /* SwiftUI navigationTitle */
 /* DO NOT TRANSLATE */
@@ -4175,6 +4193,9 @@
 
 /* No comment provided by engineer. */
 "the following apps:" = "以下应用：";
+
+/* UIAlertController message */
+"The grouped sidebar didn't work on the last launch (a crash or empty content), so it was switched off and flat tabs are used. Drag-to-reorder in the sidebar is unavailable." = "上次启动时分组侧边栏未能正常工作（发生崩溃或内容为空），因此已将其关闭并改用平铺标签。侧边栏拖动排序暂不可用。";
 
 /* No comment provided by engineer. */
 "The identifier of the source “%@” has changed." = "软件源“%@”的标识符已更改。";

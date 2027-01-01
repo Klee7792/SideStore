@@ -81,6 +81,7 @@ Are you sure you want to restore this backup?	确定要恢复此备份吗？
 Are you sure you want to revoke this certificate? This will permanently delete the certificate on Apple's servers.	确定要吊销此证书吗？这将永久删除 Apple 服务器上的该证书。
 Are you sure you want to sign out? You will no longer be able to install or refresh apps once you sign out.	确定要退出登录吗？退出后将无法再安装或刷新应用。
 At least one app	至少一个应用
+Attempt %d. This can take a few minutes.	第 %d 次尝试。这可能需要几分钟。
 Authenticated	已认证
 Back Up %@	备份 %@
 Background Service Disabled	后台服务已停用
@@ -271,6 +272,7 @@ Modern	现代
 More	更多
 My Apps	我的应用
 Name	名称
+Needs a relaunch. On: the sidebar rows can be dragged to reorder, but the tab bar shows a single SideStore group. Off: all tabs show in the tab bar.	需要重新启动才能生效。开启时：可拖动侧边栏中的条目排序，但标签栏只显示一个 SideStore 分组；关闭时：所有标签都显示在标签栏中。
 Network Discovery	网络发现
 Never	从不
 New & Updated	新增与更新
@@ -378,6 +380,10 @@ Set Profile Confirmation	设置描述文件确认
 Set Up Later	稍后设置
 Setting Up Account	正在设置账户
 Setup Incomplete	设置未完成
+Share Tab Order With Tab Bar	与标签栏共享排序
+SIDEBAR	侧边栏
+Sidebar Tab Group (drag to reorder)	侧边栏标签组（拖动以排序）
+Sidebar tab group disabled	侧边栏标签组已禁用
 Sideload and refresh apps directly on your device, untethered from a computer.	直接在设备上侧载并刷新应用，无需连接电脑。
 Sideloaded	已侧载
 SideStore can only install marketplace apps that have been notarized by Apple.	SideStore 只能安装经 Apple 公证的 marketplace 应用。
@@ -438,6 +444,7 @@ The downloaded version of %@ does not match the version specified by the source.
 The file size of %@ (%@) does not match the size specified by the source (%@).	%1$@ 的文件大小（%2$@）与软件源指定的大小（%3$@）不一致。
 The following apps have been flagged:	以下应用已被标记：
 the following apps:	以下应用：
+The grouped sidebar didn't work on the last launch (a crash or empty content), so it was switched off and flat tabs are used. Drag-to-reorder in the sidebar is unavailable.	上次启动时分组侧边栏未能正常工作（发生崩溃或内容为空），因此已将其关闭并改用平铺标签。侧边栏拖动排序暂不可用。
 The identifier of the source “%@” has changed.	软件源“%@”的标识符已更改。
 The logged-in Apple ID account has changed.	已登录的 Apple ID 账户已变更。
 The more you open SideStore, the more chances it's given to refresh apps in the background.	你越频繁打开 SideStore，系统在后台为它刷新应用的机会就越多。
