@@ -77,6 +77,11 @@ public extension UserDefaults
         get { self.string(forKey: #function) }
         set { self.set(newValue, forKey: #function) }
     }
+    /// The synthetic serial bound to the accepted anisette identity. Kept stable once signed in.
+    @objc var signInAnisetteSerialNumber: String? {
+        get { self.string(forKey: #function) }
+        set { self.set(newValue, forKey: #function) }
+    }
     @objc var customAnisetteDeviceID: String? {
         get { self.string(forKey: #function) }
         set { self.set(newValue, forKey: #function) }

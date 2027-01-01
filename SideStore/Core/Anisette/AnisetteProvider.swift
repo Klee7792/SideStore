@@ -81,6 +81,7 @@ enum AnisetteProvider {
 struct SignInIdentity: Sendable {
     let identifier: UUID
     let adiBlob: Data
+    let serialNumber: String
 }
 
 extension AnisetteProvider {
@@ -113,15 +114,20 @@ extension AnisetteProvider {
 
         var identifier = UUID()
         var savedBlob: Data?
-        if attempt.reusesSavedIdentity, let blob = config.anisetteAdiBlob.flatMap({ Data(base64Encoded: $0) }) {
+        // Only reuse an identity whose serial we know, so provisioning and sign-in always agree.
+        if attempt.reusesSavedIdentity,
+           let savedSerial = UserDefaults.standard.signInAnisetteSerialNumber,
+           !savedSerial.isEmpty,
+           let blob = config.anisetteAdiBlob.flatMap({ Data(base64Encoded: $0) }) {
             identifier = await config.resolveDeviceIdentifier()
             savedBlob = blob
         }
 
         var headers = await config.makeRequestHeaders(client: attempt.client)
-        let signInSerial = headers.serialNumber ?? AppConstants.Anisette.defaultDeviceSerialNumber
-        if savedBlob == nil && attempt.sendsSetUpSerial && headers.serialNumber == nil {
-            headers.serialNumber = SignInFailover.setUpSerial
+        // One synthetic serial per identity, used for both provisioning and every Apple request.
+        let signInSerial = headers.serialNumber ?? randomSyntheticSerial()
+        if savedBlob == nil {
+            headers.serialNumber = signInSerial
         }
 
         provider.clearCache()
@@ -131,12 +137,18 @@ extension AnisetteProvider {
             existingAdiBlob: savedBlob,
             headers: headers
         )
-        // Only the set-up needs the serial. Sign-in and later requests send the usual one.
         data.serialNumber = signInSerial
         guard let blob = newBlob ?? savedBlob else {
             throw SideSign.AnisetteError.invalidAnisetteData
         }
-        return (data, SignInIdentity(identifier: identifier, adiBlob: blob))
+        return (data, SignInIdentity(identifier: identifier, adiBlob: blob, serialNumber: signInSerial))
+    }
+
+    /// 12 characters, 4th character "0" so it cannot be a real Mac serial.
+    /// Apple started refusing the all-zero C02000000000 with -20970 on 2027-01-01;
+    /// each identity picks a fixed random serial in C02000010000...C02000019999.
+    private static func randomSyntheticSerial() -> String {
+        "C0200001" + String(format: "%04d", Int.random(in: 0...9999))
     }
 
     /// Keeps the identity Apple accepted, with the server and client it belongs to.
@@ -145,6 +157,7 @@ extension AnisetteProvider {
         config.anisetteIdentifier = identity.identifier.uuidString
         config.anisetteAdiBlob = identity.adiBlob.base64EncodedString()
         config.signInClient = attempt.client
+        UserDefaults.standard.signInAnisetteSerialNumber = identity.serialNumber
         UserDefaults.standard.menuAnisetteURL = attempt.server.absoluteString
         // Later requests have to come from the same kind of identity.
         UserDefaults.standard.useOnDeviceAnisette = false

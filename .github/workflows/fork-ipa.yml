@@ -52,8 +52,19 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      # Homebrew has no x86_64 bottles for ldid on macOS 26 (builds from source, ~13 min).
+      # Use the prebuilt macOS binary instead; xcbeautify is optional log formatting.
       - name: Install build tools
-        run: brew install ldid xcbeautify
+        run: |
+          ARCH=$(uname -m)
+          LDID_ARCH=$([ "$ARCH" = "arm64" ] && echo arm64 || echo x86_64)
+          curl -fsSL -o /usr/local/bin/ldid \
+            "https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_macosx_${LDID_ARCH}"
+          chmod +x /usr/local/bin/ldid
+          if ! command -v xcbeautify >/dev/null 2>&1; then
+            printf '#!/bin/sh\nexec cat\n' > /usr/local/bin/xcbeautify
+            chmod +x /usr/local/bin/xcbeautify
+          fi
 
       - name: Setup Xcode
         uses: maxim-lobanov/setup-xcode@v1.7.0
