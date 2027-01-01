@@ -113,7 +113,10 @@ public extension String {
         
         let matchesActiveBundle   = !activeID.isEmpty && self.contains(activeID)
         let matchesAltStoreBundle = !altstoreID.isEmpty && self.contains(altstoreID)
+        // LiveContainer hooks bundle identifiers to com.kdt.livecontainer, but
+        // existing SideStore app records still use the original bundle ID.
+        let matchesLegacySideStoreID = self.contains("com.SideStore.SideStore")
         
-        return matchesActiveBundle || matchesAltStoreBundle
+        return matchesActiveBundle || matchesAltStoreBundle || matchesLegacySideStoreID
     }
 }

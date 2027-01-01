@@ -60,14 +60,20 @@ final class VerifyCertificateOperation: BasePipelineOperation<InstallAppOperatio
                 guard let installedApp = self.context.installedApp else {
                     throw OperationError.invalidParameters("VerifyCertificateOperation: installedApp is missing in context.")
                 }
-                guard let lastSigningCert = CertificateManager.shared.getSigningCertificate(for: installedApp) else {
+                if let lastSigningCert = CertificateManager.shared.getSigningCertificate(for: installedApp) {
+                    let result = await validateCertificate(lastSigningCert, portalCertificateSerials: portalCertificateSerials, signingCertificateSerial: signingCertificateSerial)
+                    finalStatus = result
+                    self.context.targetCertStatus = result
+                    try processValidationResult(result, description: "Target bundle binary certificate", appName: appName, team: team)
+                } else if self.context.targetBundleIdentifier.isAltStoreAppID {
+                    // Ad-hoc signed self installs (merged LiveContainer+SideStore /
+                    // TrollStore) have no embedded Apple certificate to verify.
+                    // Nothing is broken with the app's provisioning profile, so
+                    // let the refresh continue instead of failing with invalidParameters.
+                    debugLog("[VerifyCertificateOperation] No embedded signing certificate for self '\(appName)'; skipping binary certificate verification. Needs proper testing on a device.")
+                } else {
                     throw OperationError.invalidParameters("Could not locate signing certificate for '\(appName)'.")
                 }
-                
-                let result = await validateCertificate(lastSigningCert, portalCertificateSerials: portalCertificateSerials, signingCertificateSerial: signingCertificateSerial)
-                finalStatus = result
-                self.context.targetCertStatus = result
-                try processValidationResult(result, description: "Target bundle binary certificate", appName: appName, team: team)
                 
             } else {
                 // resigning branch

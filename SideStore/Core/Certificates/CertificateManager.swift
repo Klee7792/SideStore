@@ -378,8 +378,11 @@ public final class CertificateManager: @unchecked Sendable {
         verboseLog("[CertificateManager] getSigningCertificate started for app: \(app.name), isSelf: \(isSelf), bundleID: \(bundleID)")
 
         // STEP 1: Mach-O Binary Check (Only for SideStore itself)
-        if isSelf {
-            return self.getSigningCertificate(at: Bundle.Info.activeBundleURL)
+        // Merged LiveContainer+SideStore / TrollStore installs are ad-hoc signed,
+        // so the running Mach-O has no Apple certificate. Fall through to the
+        // App Group cached certificate instead of giving up.
+        if isSelf, let binaryX509 = self.getSigningCertificate(at: Bundle.Info.activeBundleURL) {
+            return binaryX509
         }
 
         // STEP 2: App Group Cached Certificate Check (For third-party apps)
